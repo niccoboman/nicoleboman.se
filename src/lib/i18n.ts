@@ -29,7 +29,8 @@ export const text = {
 			beskrivning: 'Nicole Boman – AI consultant, AI educator and keynote speaker. I help organisations put AI and agents to work in everyday tasks.',
 			heroAlt: 'Nicole Boman on stage in a leather jacket, gesturing to the audience, black and white',
 			titlar: 'AI consultant, AI educator and keynote speaker',
-			roller: ['AI consultant', 'AI educator', 'Keynote speaker'],
+			roller: ['Keynote speaker', 'AI and agents'],
+			boka: 'Book Nicole to speak',
 			intro: "I'm Nicole. I talk about AI on stage and build with it at home.",
 
 			om: {
@@ -42,8 +43,28 @@ export const text = {
 				portrattAlt: 'Portrait of Nicole Boman in a pink striped shirt against a woven wall hanging'
 			},
 
+			bevis: {
+				etikett: 'In the room',
+				siffror: [
+					{ tal: '170+', av: '', text: 'talks, courses and workshops since 2025' },
+					{ tal: '40+', av: '', text: 'organisations' }
+				],
+				citatEtikett: 'From course participants, translated from Swedish',
+				citat: [
+					'Deeply knowledgeable, a great teacher, inspiring.',
+					'Nicole had fantastic energy combined with deep knowledge of the subject. 10/10!',
+					'An incredibly professional course leader with drive, passion and energy all day long!',
+					'Absolutely one of the best courses I have ever taken.'
+				],
+			},
+
 			arbete: {
 				etikett: 'Work',
+				ocksa: 'Also',
+				scen: ['AI and agents,', 'on stage.'],
+				scenAlt: 'Nicole Boman on a dark stage in a leather jacket, holding her phone, audience in the foreground',
+				via: 'via',
+				publik: 'From leadership teams of ten to audiences of 250',
 				rubrik: 'Stage, classroom, boardroom, screen.',
 				samarbete: 'In collaboration with',
 				studio: 'https://studiosten.se/en/',
@@ -105,7 +126,8 @@ export const text = {
 			beskrivning: 'Nicole Boman – AI-konsult, AI-utbildare och keynote speaker. Jag hjälper organisationer att använda AI och agenter i vardagen.',
 			heroAlt: 'Nicole Boman på scen i skinnjacka, gestikulerar mot publiken, svartvitt',
 			titlar: 'AI-konsult, AI-utbildare och keynote speaker',
-			roller: ['AI-konsult', 'AI-utbildare', 'Keynote speaker'],
+			roller: ['Keynote speaker', 'AI och agenter'],
+			boka: 'Boka Nicole som talare',
 			intro: 'Jag är Nicole. Jag pratar AI på scen och bygger med den hemma.',
 
 			om: {
@@ -118,8 +140,28 @@ export const text = {
 				portrattAlt: 'Porträtt av Nicole Boman i rosa randig skjorta framför en vävd bonad'
 			},
 
+			bevis: {
+				etikett: 'I rummet',
+				siffror: [
+					{ tal: '170+', av: '', text: 'föreläsningar, kurser och workshops sedan 2025' },
+					{ tal: '40+', av: '', text: 'organisationer' }
+				],
+				citatEtikett: 'Från kursdeltagare',
+				citat: [
+					'Djupt kunnig, pedagogisk, inspirerande.',
+					'Nicole hade fantastisk energi kombinerat med djup kunskap om ämnet. 10/10!',
+					'Otroligt proffsig kursledare som hade driv, passion och energi genom hela dagen!',
+					'Det är absolut en av de bästa kurserna jag någonsin gått.'
+				],
+			},
+
 			arbete: {
 				etikett: 'Arbete',
+				ocksa: 'Även',
+				scen: ['AI och agenter,', 'på scen.'],
+				scenAlt: 'Nicole Boman på en mörk scen i skinnjacka med mobilen i handen, publik i förgrunden',
+				via: 'via',
+				publik: 'Från ledningsgrupper på tio till publik på 250',
 				rubrik: 'Scen, sal, styrelserum, skärm.',
 				samarbete: 'I samarbete med',
 				studio: 'https://studiosten.se/',

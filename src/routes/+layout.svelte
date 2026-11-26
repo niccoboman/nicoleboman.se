@@ -105,14 +105,6 @@
 				{/each}
 			</nav>
 			<div class="hidden items-center gap-[clamp(14px,2.4vw,32px)] md:flex">
-				<!-- Knappens text säger vad som händer, så att synlig text och uppläst namn är samma -->
-				<button
-					type="button"
-					onclick={vaxlaTema}
-					class="etikett streck inline-block cursor-pointer whitespace-nowrap py-1.5 text-svart"
-				>
-					{mork ? t.tema.tillLjus : t.tema.tillMork}
-				</button>
 				<a
 					href={andraSprak}
 					hreflang={t.sprakbyte.lang}
@@ -218,7 +210,13 @@
 			</p>
 			<div class="relative z-10 flex flex-wrap justify-between gap-4 px-[clamp(16px,3vw,40px)] pb-6 pt-5">
 				<span class="etikett text-krita/75">© {new Date().getFullYear()} Nicole Boman · {t.kontakt.sverige}</span>
-				<span class="etikett text-krita/75">{t.kontakt.foto}</span>
+				<span class="flex gap-6">
+					<span class="etikett text-krita/75">{t.kontakt.foto}</span>
+					<!-- Knappens text säger vad som händer, så att synlig text och uppläst namn är samma -->
+					<button type="button" onclick={vaxlaTema} class="etikett streck hidden cursor-pointer text-krita/75 md:inline-block">
+						{mork ? t.tema.tillLjus : t.tema.tillMork}
+					</button>
+				</span>
 			</div>
 		</footer>
 	</div>
