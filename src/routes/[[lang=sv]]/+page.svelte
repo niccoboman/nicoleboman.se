@@ -42,7 +42,7 @@
 		<p class="roller etikett text-grafit start-in">
 			{#each t.roller as r, n (r)}{#if n > 0}<span class="mx-2 text-rod" aria-hidden="true">·</span>{/if}{r}{/each}
 		</p>
-		<h1 class="hero-namn jatte start-in mt-auto pt-16 text-[clamp(4.2rem,10.5vw,11.5rem)] leading-[0.92]" style="animation-delay:0.1s">
+		<h1 class="hero-namn jatte start-in mt-auto pt-16 text-[clamp(4.2rem,24vw,6.5rem)] leading-[0.92] md:text-[clamp(4.2rem,10.5vw,11.5rem)]" style="animation-delay:0.1s">
 			<!-- Namnet glider ner i meningen "Jag är Nicole …" när man scrollar -->
 			<span class="relative z-20 inline-block" use:flyg={sprak}>Nicole</span><br /><em>Boman</em><span class="sr-only"> – {t.titlar}</span>
 		</h1>
@@ -50,7 +50,7 @@
 			<a href={keynote.href} target="_blank" rel="noopener noreferrer" class="knapp">{t.boka}<span class="sr-only"> {g.nyFlik}</span></a>
 		</p>
 	</div>
-	<figure class="start-in md:col-span-5 md:col-start-8" style="animation-delay:0.15s">
+	<figure class="start-in max-md:-mx-[clamp(16px,3vw,40px)] md:col-span-5 md:col-start-8" style="animation-delay:0.15s">
 		<img
 			src="/bilder/scen-bw-1200.webp"
 			srcset="/bilder/scen-bw-1200.webp 1200w, /bilder/scen-bw-2160.webp 2160w"
@@ -101,7 +101,7 @@
 <!-- Scenen: ett svart parti med keynotes, scenbilden och bevisen. Svart i båda lägena. -->
 <section id="arbete" class="scen mt-[clamp(96px,14vh,168px)] scroll-mt-0 overflow-hidden" use:reveal>
 	<div class="relative grid md:grid-cols-12">
-		<div class="relative z-10 flex flex-col px-[clamp(16px,3vw,40px)] pb-12 pt-[clamp(56px,10vh,120px)] md:col-span-6">
+		<div class="relative z-10 flex flex-col px-[clamp(16px,3vw,40px)] pb-12 pt-[clamp(56px,10vh,120px)] max-md:order-2 max-md:-mt-16 max-md:pt-0 md:col-span-6">
 			<p class="etikett reveal scen-dov">Keynotes</p>
 			<h2 class="scen-rubrik reveal mt-6 text-[clamp(2.8rem,5.6vw,6rem)] leading-[0.98]">{t.arbete.scen[0]}<br /><em>{t.arbete.scen[1]}</em></h2>
 			<p class="reveal mt-8 max-w-[40ch] text-[clamp(1.1rem,1.35vw,1.3rem)] leading-[1.6]">{keynote.text}</p>
@@ -111,7 +111,7 @@
 				<span class="scen-dov text-[0.85rem]">{t.arbete.via} <a href={t.arbete.studio} target="_blank" rel="noopener noreferrer" class="streck">Studio Stén<span class="sr-only"> {g.nyFlik}</span></a></span>
 			</p>
 		</div>
-		<figure class="scen-bild md:col-span-6 md:col-start-7">
+		<figure class="scen-bild max-md:order-1 md:col-span-6 md:col-start-7">
 			<img
 				src="/bilder/profil-1600.webp"
 				srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
