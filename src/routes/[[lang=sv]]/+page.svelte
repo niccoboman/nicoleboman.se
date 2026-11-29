@@ -103,12 +103,11 @@
 	<div class="relative grid md:grid-cols-12">
 		<div class="relative z-10 flex flex-col px-[clamp(16px,3vw,40px)] pb-12 pt-[clamp(56px,10vh,120px)] max-md:order-2 max-md:-mt-16 max-md:pt-0 md:col-span-6">
 			<p class="etikett reveal scen-dov">Keynotes</p>
-			<h2 class="scen-rubrik reveal mt-6 text-[clamp(2.8rem,5.6vw,6rem)] leading-[0.98]">{t.arbete.scen[0]}<br /><em>{t.arbete.scen[1]}</em></h2>
+			<h2 class="jatte reveal mt-6 text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05]">{t.arbete.scen[0]}<br /><em>{t.arbete.scen[1]}</em></h2>
 			<p class="reveal mt-8 max-w-[40ch] text-[clamp(1.1rem,1.35vw,1.3rem)] leading-[1.6]">{keynote.text}</p>
-			<p class="etikett reveal scen-dov mt-6 leading-[1.9]">{t.arbete.publik}<br />{g.kontakt.sprakResor}</p>
-			<p class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-				<a href={keynote.href} target="_blank" rel="noopener noreferrer" class="knapp knapp-ljus">{t.boka}<span class="sr-only"> {g.nyFlik}</span></a>
-				<span class="scen-dov text-[0.85rem]">{t.arbete.via} <a href={t.arbete.studio} target="_blank" rel="noopener noreferrer" class="streck">Studio Stén<span class="sr-only"> {g.nyFlik}</span></a></span>
+			<p class="reveal mt-8">
+				<a href={keynote.href} target="_blank" rel="noopener noreferrer" class="lank scen-lank">{t.boka}<span class="sr-only"> {g.nyFlik}</span></a>
+				<span class="scen-dov ml-2 text-[0.85rem]">{t.arbete.via} Studio Stén</span>
 			</p>
 		</div>
 		<figure class="scen-bild max-md:order-1 md:col-span-6 md:col-start-7">
@@ -132,8 +131,8 @@
 			{#each t.bevis.siffror as s (s.tal)}
 				<div class="scen-linje reveal pt-6">
 					<dt class="sr-only">{s.text}</dt>
-					<dd class="siffra text-[clamp(2.4rem,3.6vw,3.6rem)] leading-none">{s.tal}{s.av}</dd>
-					<dd class="etikett scen-dov mt-3 max-w-[26ch] leading-[1.7]">{s.text}</dd>
+					<dd class="siffra text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none">{s.tal}{s.av}</dd>
+					<dd class="etikett scen-dov mt-3 max-w-[36ch] leading-[1.7]">{s.text}</dd>
 				</div>
 			{/each}
 		</dl>
@@ -149,8 +148,8 @@
 				aria-label={t.bevis.citatEtikett}
 			>
 				{#each t.bevis.citat as c, n (n)}
-					<blockquote class="w-[86%] shrink-0 snap-start">
-						<p class="jatte text-[clamp(1.5rem,2vw,2rem)] leading-[1.2]"><em>”{c}”</em></p>
+					<blockquote class="w-full shrink-0 snap-start">
+						<p class="jatte text-[clamp(1.25rem,1.6vw,1.6rem)] leading-[1.3]"><em>”{c}”</em></p>
 					</blockquote>
 				{/each}
 			</div>

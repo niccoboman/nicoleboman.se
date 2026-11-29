@@ -232,6 +232,10 @@
 .knapp-ljus:hover { background: #d22b2b; color: #fff; }
 
 /* Citatraden: ingen synlig rullist, nästa citat tittar fram i kanten */
-.citatrad { scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+.citatrad { scrollbar-width: none; overscroll-behavior-x: contain; }
 .citatrad::-webkit-scrollbar { display: none; }
 .citatrad:focus-visible { outline: 1px solid #f6f4ef; outline-offset: 6px; }
+
+/* Lugn bokningslänk i scenpartiet: ljus text, röd understrykning */
+.scen .scen-lank { color: #f6f4ef; font-size: 1.05rem; }
+.scen .scen-lank:hover { color: #ee5149; }
