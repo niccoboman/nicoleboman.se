@@ -192,20 +192,6 @@
 .roller { color: var(--color-rod); }
 #kontakt { border-top: 6px solid var(--color-rod); }
 
-/* Bokningsknappen: svart platta, versaler, blir röd vid hover */
-.knapp {
-	display: inline-block;
-	background: var(--color-svart);
-	color: var(--color-krita);
-	font-family: 'Antonio', 'Arial Narrow', sans-serif;
-	font-size: 0.95rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	text-decoration: none;
-	padding: 1.05rem 1.9rem;
-	transition: background-color 0.35s ease;
-}
-.knapp:hover { background: var(--color-rod); color: #fff; }
 
 /* Siffrorna i "I rummet": Bodoni i normal vikt så att + och / inte blir hårstrån */
 .siffra { font-family: 'Bodoni Moda', serif; font-weight: 500; font-variation-settings: 'opsz' 18; }
@@ -214,28 +200,13 @@
 .scen { background: #000; color: #f6f4ef; }
 .scen .scen-dov { color: rgb(246 244 239 / 0.68); }
 .scen .scen-linje { border-top: 1px solid rgb(246 244 239 / 0.22); }
-.scen-rubrik { font-family: 'Bodoni Moda', serif; font-weight: 800; font-variation-settings: 'opsz' 18; letter-spacing: -0.01em; }
-.scen-rubrik em { color: #ee5149; font-weight: 500; }
+
 .scen .streck:hover { color: #ee5149; }
-.scen-bild { position: relative; min-height: 22rem; }
-/* Bilden tonar ut åt vänster in i det svarta, så att den inte ser inklistrad ut */
-.scen-bild img { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-@media (min-width: 768px) {
-	.scen-bild img {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, #000 70%, transparent);
-		-webkit-mask-composite: source-in;
-		mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, #000 70%, transparent);
-		mask-composite: intersect;
-	}
-}
-.knapp-ljus { background: #f6f4ef; color: #000; }
-.knapp-ljus:hover { background: #d22b2b; color: #fff; }
+.scen-bild img { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
+
 
 /* Citatraden: ingen synlig rullist, nästa citat tittar fram i kanten */
 .citatrad { scrollbar-width: none; overscroll-behavior-x: contain; }
 .citatrad::-webkit-scrollbar { display: none; }
 .citatrad:focus-visible { outline: 1px solid #f6f4ef; outline-offset: 6px; }
 
-/* Lugn bokningslänk i scenpartiet: ljus text, röd understrykning */
-.scen .scen-lank { color: #f6f4ef; font-size: 1.05rem; }
-.scen .scen-lank:hover { color: #ee5149; }

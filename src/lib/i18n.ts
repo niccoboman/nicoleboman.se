@@ -30,7 +30,6 @@ export const text = {
 			heroAlt: 'Nicole Boman on stage in a leather jacket, gesturing to the audience, black and white',
 			titlar: 'AI consultant, AI educator and keynote speaker',
 			roller: ['Keynote speaker', 'AI and agents'],
-			boka: 'Book Nicole to speak',
 			intro: "I'm Nicole. I talk about AI on stage and build with it at home.",
 
 			om: {
@@ -60,11 +59,8 @@ export const text = {
 
 			arbete: {
 				etikett: 'Work',
-				ocksa: 'Also',
-				scen: ['AI and agents,', 'on stage.'],
 				scenAlt: 'Nicole Boman on a dark stage in a leather jacket, holding her phone, audience in the foreground',
 				via: 'via',
-				publik: 'From leadership teams of ten to audiences of 250',
 				rubrik: 'Stage, classroom, boardroom, screen.',
 				samarbete: 'In collaboration with',
 				studio: 'https://studiosten.se/en/',
@@ -127,7 +123,6 @@ export const text = {
 			heroAlt: 'Nicole Boman på scen i skinnjacka, gestikulerar mot publiken, svartvitt',
 			titlar: 'AI-konsult, AI-utbildare och keynote speaker',
 			roller: ['Keynote speaker', 'AI och agenter'],
-			boka: 'Boka Nicole som talare',
 			intro: 'Jag är Nicole. Jag pratar AI på scen och bygger med den hemma.',
 
 			om: {
@@ -157,11 +152,8 @@ export const text = {
 
 			arbete: {
 				etikett: 'Arbete',
-				ocksa: 'Även',
-				scen: ['AI och agenter,', 'på scen.'],
 				scenAlt: 'Nicole Boman på en mörk scen i skinnjacka med mobilen i handen, publik i förgrunden',
 				via: 'via',
-				publik: 'Från ledningsgrupper på tio till publik på 250',
 				rubrik: 'Scen, sal, styrelserum, skärm.',
 				samarbete: 'I samarbete med',
 				studio: 'https://studiosten.se/',

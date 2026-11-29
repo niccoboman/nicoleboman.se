@@ -8,9 +8,6 @@
 	const g = $derived(text[sprak]);
 	const t = $derived(g.start);
 
-	// Keynotes är huvudsaken; resten visas mindre under "Även".
-	const keynote = $derived(t.arbete.poster[0]);
-	const ovriga = $derived(t.arbete.poster.slice(1));
 
 	// Citatraden: streckarna under visar vilket citat som syns och hoppar dit vid klick.
 	let citatRad = $state<HTMLDivElement>();
@@ -46,9 +43,10 @@
 			<!-- Namnet glider ner i meningen "Jag är Nicole …" när man scrollar -->
 			<span class="relative z-20 inline-block" use:flyg={sprak}>Nicole</span><br /><em>Boman</em><span class="sr-only"> – {t.titlar}</span>
 		</h1>
-		<p class="start-in mt-10" style="animation-delay:0.2s">
-			<a href={keynote.href} target="_blank" rel="noopener noreferrer" class="knapp">{t.boka}<span class="sr-only"> {g.nyFlik}</span></a>
-		</p>
+		<ul class="start-in mt-10 flex gap-x-6" style="animation-delay:0.2s">
+			<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-svart">LinkedIn<span class="sr-only"> {g.nyFlik}</span></a></li>
+			<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-svart">Substack<span class="sr-only"> {g.nyFlik}</span></a></li>
+		</ul>
 	</div>
 	<figure class="start-in max-md:-mx-[clamp(16px,3vw,40px)] md:col-span-5 md:col-start-8" style="animation-delay:0.15s">
 		<img
@@ -98,32 +96,21 @@
 	</div>
 </section>
 
-<!-- Scenen: ett svart parti med keynotes, scenbilden och bevisen. Svart i båda lägena. -->
-<section id="arbete" class="scen mt-[clamp(96px,14vh,168px)] scroll-mt-0 overflow-hidden" use:reveal>
-	<div class="relative grid md:grid-cols-12">
-		<div class="relative z-10 flex flex-col px-[clamp(16px,3vw,40px)] pb-12 pt-[clamp(56px,10vh,120px)] max-md:order-2 max-md:-mt-16 max-md:pt-0 md:col-span-6">
-			<p class="etikett reveal scen-dov">Keynotes</p>
-			<h2 class="jatte reveal mt-6 text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05]">{t.arbete.scen[0]}<br /><em>{t.arbete.scen[1]}</em></h2>
-			<p class="reveal mt-8 max-w-[40ch] text-[clamp(1.1rem,1.35vw,1.3rem)] leading-[1.6]">{keynote.text}</p>
-			<p class="reveal mt-8">
-				<a href={keynote.href} target="_blank" rel="noopener noreferrer" class="lank scen-lank">{t.boka}<span class="sr-only"> {g.nyFlik}</span></a>
-				<span class="scen-dov ml-2 text-[0.85rem]">{t.arbete.via} Studio Stén</span>
-			</p>
-		</div>
-		<figure class="scen-bild max-md:order-1 md:col-span-6 md:col-start-7">
-			<img
-				src="/bilder/profil-1600.webp"
-				srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
-				sizes="(min-width: 768px) 50vw, 100vw"
-				alt={t.arbete.scenAlt}
-				width="1600"
-				height="1067"
-				loading="lazy"
-				decoding="async"
-				class="h-full w-full object-cover object-[45%_50%]"
-			/>
-		</figure>
-	</div>
+<!-- Scenen: scenbilden i full bredd, siffrorna och citaten. Ingen säljtext – uppdragen går via Studio Stén. Svart i båda lägena. -->
+<section class="scen mt-[clamp(96px,14vh,168px)] overflow-hidden" use:reveal>
+	<figure class="scen-bild">
+		<img
+			src="/bilder/profil-1600.webp"
+			srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
+			sizes="100vw"
+			alt={t.arbete.scenAlt}
+			width="1600"
+			height="1067"
+			loading="lazy"
+			decoding="async"
+			class="aspect-[4/3] w-full object-cover object-[50%_45%] md:aspect-[21/9]"
+		/>
+	</figure>
 
 	<!-- Bevisen: två siffror och citat som går att skrolla i sidled -->
 	<div class="grid gap-y-10 px-[clamp(16px,3vw,40px)] pb-[clamp(48px,8vh,96px)] pt-10 md:grid-cols-4 md:gap-8">
@@ -167,11 +154,11 @@
 	</div>
 </section>
 
-<!-- Även: det andra Nicole gör, som en lugn lista -->
-<section class="mt-[clamp(80px,12vh,140px)] px-[clamp(16px,3vw,40px)]" use:reveal>
-	<p class="etikett reveal text-grafit">{t.arbete.ocksa}</p>
+<!-- Arbete: det Nicole gör, som en lugn lista. Länkarna går till Studio Stén. -->
+<section id="arbete" class="mt-[clamp(80px,12vh,140px)] scroll-mt-6 px-[clamp(16px,3vw,40px)]" use:reveal>
+	<p class="etikett reveal text-grafit">{t.arbete.etikett}</p>
 	<ul class="mt-6">
-		{#each [...ovriga.map((a) => ({ id: a.nr, titel: a.titel, text: a.text, href: a.href, lank: a.lank })), { id: 'coachning', titel: t.coachning.etikett, text: `${t.coachning.text} ${t.coachning.kort}`, href: 'https://studiosten.se/coachning', lank: t.coachning.boka }] as a (a.id)}
+		{#each [...t.arbete.poster.map((a) => ({ id: a.nr, titel: a.titel, text: a.text, href: a.href, lank: a.lank })), { id: 'coachning', titel: t.coachning.etikett, text: `${t.coachning.text} ${t.coachning.kort}`, href: 'https://studiosten.se/coachning', lank: t.coachning.boka }] as a (a.id)}
 			<li id={a.id === 'coachning' ? 'coachning' : undefined} class="reveal grid scroll-mt-6 gap-3 border-t border-linje py-8 md:grid-cols-12 md:items-baseline md:gap-8">
 				<h3 class="jatte text-[clamp(1.8rem,2.4vw,2.4rem)] md:col-span-4">{a.titel}</h3>
 				<p class="max-w-[46ch] text-[1.05rem] leading-[1.6] text-grafit md:col-span-5">{a.text}</p>
