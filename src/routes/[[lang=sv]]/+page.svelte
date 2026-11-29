@@ -155,21 +155,15 @@
 	</div>
 </section>
 
-<!-- Arbete: det Nicole gör, som en lugn lista. Länkarna går till Studio Stén. -->
+<!-- Arbete: en enda rad om vad Nicole gör. Uppdragen går via Studio Stén. -->
 <section id="arbete" class="mt-[clamp(80px,12vh,140px)] scroll-mt-6 px-[clamp(16px,3vw,40px)]" use:reveal>
-	<p class="etikett reveal text-grafit">{t.arbete.etikett}</p>
-	<ul class="mt-6">
-		{#each [...t.arbete.poster.map((a) => ({ id: a.nr, titel: a.titel, text: a.text, href: a.href, lank: a.lank })), { id: 'coachning', titel: t.coachning.etikett, text: `${t.coachning.text} ${t.coachning.kort}`, href: 'https://studiosten.se/coachning', lank: t.coachning.boka }] as a (a.id)}
-			<li id={a.id === 'coachning' ? 'coachning' : undefined} class="reveal grid scroll-mt-6 gap-3 border-t border-linje py-8 md:grid-cols-12 md:items-baseline md:gap-8">
-				<h3 class="jatte text-[clamp(1.8rem,2.4vw,2.4rem)] md:col-span-4">{a.titel}</h3>
-				<p class="max-w-[46ch] text-[1.05rem] leading-[1.6] text-grafit md:col-span-5">{a.text}</p>
-				<p class="md:col-span-3 md:text-right">
-					<a href={a.href} target="_blank" rel="noopener noreferrer" class="lank">{a.lank}<span class="sr-only"> {g.nyFlik}</span></a>
-					<span class="block pt-1 text-[0.85rem] text-grafit">{t.arbete.via} Studio Stén</span>
-				</p>
-			</li>
-		{/each}
-	</ul>
+	<div class="reveal grid gap-4 border-t border-linje pt-8 md:grid-cols-12 md:items-baseline md:gap-8">
+		<p class="etikett text-grafit md:col-span-4">{t.arbete.etikett}</p>
+		<p class="jatte text-[clamp(1.6rem,2.6vw,2.6rem)] leading-[1.2] md:col-span-8">
+			{t.arbete.rad}, <span class="text-grafit">{t.arbete.via}</span>
+			<a href={t.arbete.studio} target="_blank" rel="noopener noreferrer" class="lank">Studio Stén<span class="sr-only"> {g.nyFlik}</span></a>.
+		</p>
+	</div>
 </section>
 
 <style>
