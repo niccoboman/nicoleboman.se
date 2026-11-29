@@ -96,60 +96,61 @@
 	</div>
 </section>
 
-<!-- Scenen: scenbilden i full bredd, siffrorna och citaten. Ingen säljtext – uppdragen går via Studio Stén. Svart i båda lägena. -->
+<!-- Scenen: siffror och citat till vänster, scenbilden till höger som tonar ut i det svarta.
+     Ingen säljtext – uppdragen går via Studio Stén. Svart i båda lägena. -->
 <section class="scen mt-[clamp(96px,14vh,168px)] overflow-hidden" use:reveal>
-	<figure class="scen-bild">
-		<img
-			src="/bilder/profil-1600.webp"
-			srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
-			sizes="100vw"
-			alt={t.arbete.scenAlt}
-			width="1600"
-			height="1067"
-			loading="lazy"
-			decoding="async"
-			class="aspect-[4/3] w-full object-cover object-[50%_45%] md:aspect-[21/9]"
-		/>
-	</figure>
-
-	<!-- Bevisen: två siffror och citat som går att skrolla i sidled -->
-	<div class="grid gap-y-10 px-[clamp(16px,3vw,40px)] pb-[clamp(48px,8vh,96px)] pt-10 md:grid-cols-4 md:gap-8">
-		<dl class="contents max-md:grid max-md:grid-cols-2 max-md:gap-4">
-			{#each t.bevis.siffror as s (s.tal)}
-				<div class="scen-linje reveal pt-6">
-					<dt class="sr-only">{s.text}</dt>
-					<dd class="siffra text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none">{s.tal}{s.av}</dd>
-					<dd class="etikett scen-dov mt-3 max-w-[36ch] leading-[1.7]">{s.text}</dd>
-				</div>
-			{/each}
-		</dl>
-		<figure class="scen-linje reveal min-w-0 pt-6 md:col-span-2">
-			<!-- Rutan skrollar i sidled och måste därför gå att nå med tangentbordet -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<div
-				bind:this={citatRad}
-				onscroll={visatCitat}
-				class="citatrad flex snap-x snap-mandatory gap-8 overflow-x-auto"
-				tabindex="0"
-				role="region"
-				aria-label={t.bevis.citatEtikett}
-			>
-				{#each t.bevis.citat as c, n (n)}
-					<blockquote class="w-full shrink-0 snap-start">
-						<p class="jatte text-[clamp(1.25rem,1.6vw,1.6rem)] leading-[1.3]"><em>”{c}”</em></p>
-					</blockquote>
+	<div class="grid md:grid-cols-12">
+		<div class="relative z-10 flex min-w-0 flex-col justify-end px-[clamp(16px,3vw,40px)] pb-[clamp(48px,8vh,96px)] max-md:order-2 max-md:-mt-10 md:col-span-5 md:pt-[clamp(56px,10vh,120px)]">
+			<dl class="grid grid-cols-2 gap-4 md:gap-8">
+				{#each t.bevis.siffror as s (s.tal)}
+					<div class="scen-linje reveal pt-6">
+						<dt class="sr-only">{s.text}</dt>
+						<dd class="siffra text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none">{s.tal}{s.av}</dd>
+						<dd class="etikett scen-dov mt-3 max-w-[36ch] leading-[1.7]">{s.text}</dd>
+					</div>
 				{/each}
-			</div>
-			<figcaption class="mt-4 flex items-center justify-between gap-4">
-				<span class="etikett scen-dov">{t.bevis.citatEtikett}</span>
-				<span class="flex gap-1">
-					{#each t.bevis.citat as _, n (n)}
-						<button type="button" onclick={() => tillCitat(n)} aria-label={`${n + 1} / ${t.bevis.citat.length}`} aria-current={aktivtCitat === n} class="grid h-6 w-7 cursor-pointer place-items-center">
-							<span class="block h-px w-5 transition-colors {aktivtCitat === n ? 'bg-[#f6f4ef]' : 'bg-[#f6f4ef]/30'}"></span>
-						</button>
+			</dl>
+			<figure class="scen-linje reveal mt-12 min-w-0 pt-6">
+				<!-- Rutan skrollar i sidled och måste därför gå att nå med tangentbordet -->
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<div
+					bind:this={citatRad}
+					onscroll={visatCitat}
+					class="citatrad flex snap-x snap-mandatory gap-8 overflow-x-auto"
+					tabindex="0"
+					role="region"
+					aria-label={t.bevis.citatEtikett}
+				>
+					{#each t.bevis.citat as c, n (n)}
+						<blockquote class="w-full shrink-0 snap-start">
+							<p class="jatte text-[clamp(1.25rem,1.6vw,1.6rem)] leading-[1.3]"><em>”{c}”</em></p>
+						</blockquote>
 					{/each}
-				</span>
-			</figcaption>
+				</div>
+				<figcaption class="mt-4 flex items-center justify-between gap-4">
+					<span class="etikett scen-dov">{t.bevis.citatEtikett}</span>
+					<span class="flex gap-1">
+						{#each t.bevis.citat as _, n (n)}
+							<button type="button" onclick={() => tillCitat(n)} aria-label={`${n + 1} / ${t.bevis.citat.length}`} aria-current={aktivtCitat === n} class="grid h-6 w-7 cursor-pointer place-items-center">
+								<span class="block h-px w-5 transition-colors {aktivtCitat === n ? 'bg-[#f6f4ef]' : 'bg-[#f6f4ef]/30'}"></span>
+							</button>
+						{/each}
+					</span>
+				</figcaption>
+			</figure>
+		</div>
+		<figure class="scen-bild max-md:order-1 md:col-span-7 md:col-start-6">
+			<img
+				src="/bilder/profil-1600.webp"
+				srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
+				sizes="(min-width: 768px) 58vw, 100vw"
+				alt={t.arbete.scenAlt}
+				width="1600"
+				height="1067"
+				loading="lazy"
+				decoding="async"
+				class="h-full w-full object-cover object-[45%_50%]"
+			/>
 		</figure>
 	</div>
 </section>

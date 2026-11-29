@@ -202,7 +202,17 @@
 .scen .scen-linje { border-top: 1px solid rgb(246 244 239 / 0.22); }
 
 .scen .streck:hover { color: #ee5149; }
-.scen-bild img { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
+.scen-bild { position: relative; min-height: 22rem; }
+/* Bilden tonar ut nedåt, och på dator även åt vänster, in i det svarta */
+.scen-bild img { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+@media (min-width: 768px) {
+	.scen-bild img {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, #000 75%, transparent);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to bottom, #000 75%, transparent);
+		mask-composite: intersect;
+	}
+}
 
 
 /* Citatraden: ingen synlig rullist, nästa citat tittar fram i kanten */
