@@ -23,11 +23,26 @@
 		stopp = true;
 		skrivet = '';
 		steg = 4;
+		sett();
+	}
+	// Introt spelas en gång per besök (flik). Kommer man tillbaka syns allt direkt.
+	const NYCKEL = 'terminal-sett';
+	function sett() {
+		try {
+			sessionStorage.setItem(NYCKEL, '1');
+		} catch {}
+	}
+	function redanSett() {
+		try {
+			return sessionStorage.getItem(NYCKEL) === '1';
+		} catch {
+			return false;
+		}
 	}
 
 	onMount(() => {
 		igang = true;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (redanSett() || matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			visaAllt();
 			return;
 		}
@@ -46,6 +61,7 @@
 				steg = i + 1;
 				await vanta(750);
 			}
+			sett();
 		})();
 		return () => (stopp = true);
 	});
@@ -82,17 +98,15 @@
 			<!-- 4. ls -->
 			<p class="kommando" class:dold={steg < 3} aria-hidden="true"><span class="prompt">{prompt}</span> {rad(3)}{#if igang && steg === 3}<span class="markor"></span>{/if}</p>
 			<ul class="ls" class:dold={steg < 4}>
-				{#each t.verb as v, i (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer">{k.lankNamn[i]}<span class="sr-only"> {g.nyFlik}</span></a></li>{/each}
-				<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer">linkedin<span class="sr-only"> {g.nyFlik}</span></a></li>
-				<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer">substack<span class="sr-only"> {g.nyFlik}</span></a></li>
+				{#each t.verb as v, i (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>{k.lankNamn[i]}<span class="sr-only"> {g.nyFlik}</span></a></li>{/each}
+				<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>linkedin<span class="sr-only"> {g.nyFlik}</span></a></li>
+				<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>substack<span class="sr-only"> {g.nyFlik}</span></a></li>
 			</ul>
 
 			<p class="kommando" class:dold={!klar} aria-hidden="true"><span class="prompt">{prompt}</span> <span class="markor"></span></p>
 		</div>
 	</div>
-	{#if igang && !klar}
-		<button type="button" class="hoppa" onclick={visaAllt}>{k.hoppa}</button>
-	{/if}
+	<button type="button" class="hoppa" class:borta={!igang || klar} onclick={visaAllt}>{k.hoppa}</button>
 </div>
 
 <style>
@@ -144,9 +158,11 @@
 	.skal > * + * {
 		margin-top: 6px;
 	}
-	/* Det som inte skrivits fram än. Bara när JavaScript körs; annars syns allt. */
+	/* Det som inte skrivits fram än. Bara när JavaScript körs; annars syns allt.
+	   Genomskinligt i stället för dolt, så att skärmläsare kan läsa allt direkt. */
 	:global(.js) .dold {
-		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
 	}
 	.prompt {
 		color: #ee5149;
@@ -180,10 +196,13 @@
 	.ls {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 28px;
+		gap: 6px 28px;
 		margin-bottom: 8px;
 	}
 	.ls a {
+		display: inline-block;
+		padding: 3px 0;
+		min-height: 24px;
 		color: #e9e4da;
 		text-decoration: underline;
 		text-decoration-color: #ee5149;
@@ -205,6 +224,9 @@
 		50% {
 			opacity: 0;
 		}
+	}
+	.hoppa.borta {
+		visibility: hidden;
 	}
 	.hoppa {
 		font: 400 13px/1 'Jost', sans-serif;

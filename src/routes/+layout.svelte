@@ -10,6 +10,12 @@
 	const sprak = $derived(sprakFran(page.params.lang));
 	const t = $derived(text[sprak]);
 
+	// <html lang> sätts på servern (hooks.server.ts). Vid språkbyte i webbläsaren laddas inte sidan om,
+	// så språket måste uppdateras här också – annars läser skärmläsare med fel uttal.
+	$effect(() => {
+		document.documentElement.lang = isHub ? 'sv' : sprak;
+	});
+
 	// Samma sida på det andra språket: / <-> /sv
 	const andraSprak = $derived.by(() => {
 		const sti = page.url.pathname;
