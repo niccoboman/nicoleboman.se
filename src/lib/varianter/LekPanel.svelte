@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { lek, standard, paletter, typer, versaler, stilar, justeringar, horn } from './lek.svelte';
+	import { lek, standard, paletter, typer, versaler, stilar, justeringar, horn, bilder } from './lek.svelte';
 
 	// Panelen ändrar bara lek-objektet. Sidan som använder den skriver valen till adressen.
 	let oppen = $state(true);
@@ -7,7 +7,8 @@
 		{ nyckel: 'c', rubrik: 'Bokstäver', val: versaler },
 		{ nyckel: 's', rubrik: 'Stil', val: stilar },
 		{ nyckel: 'j', rubrik: 'Placering (affischen)', val: justeringar },
-		{ nyckel: 'h', rubrik: 'Hörn (terminalen)', val: horn }
+		{ nyckel: 'h', rubrik: 'Hörn (terminalen)', val: horn },
+		{ nyckel: 'b', rubrik: 'Bild (terminalen)', val: bilder }
 	] as const;
 </script>
 

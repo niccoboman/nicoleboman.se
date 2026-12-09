@@ -1,12 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { kort } from './innehall';
+	import { valdBild } from './lek.svelte';
 
 	// Kommandona skrivs fram ett tecken i taget; svaret syns direkt efter. Reducerad rörelse: allt syns på en gång.
 	// inbaddad: utan egen bakgrund (för rutan ovanpå affischen).
 	// tillAffisch: sista kommandot är "open affisch" och då anropas onKlar.
 	let { inbaddad = false, tillAffisch = false, onKlar = () => {} }: { inbaddad?: boolean; tillAffisch?: boolean; onKlar?: () => void } = $props();
-	const kommandon = tillAffisch ? ['whoami', 'cat gör.txt', 'ls länkar/', 'open affisch'] : ['whoami', 'cat gör.txt', 'open scen.webp', 'ls länkar/'];
+	// Bilden väljs i lekpanelen; "Ingen bild" tar bort open-kommandot. Läses en gång när terminalen startar.
+	const bild = valdBild();
+	const kommandon = tillAffisch
+		? ['whoami', 'cat gör.txt', 'ls länkar/', 'open affisch']
+		: ['whoami', 'cat gör.txt', ...(bild.src ? [`open ${bild.fil}`] : []), 'ls länkar/'];
 	let steg = $state(0); // hur många kommandon som är klara
 	let skrivet = $state(''); // det som skrivits av pågående kommando
 
@@ -50,8 +55,8 @@
 						<h1 class="namn">{kort.namn[0]} <em>{kort.namn[1]}</em></h1>
 					{:else if k === 'cat gör.txt'}
 						<p class="svar">{kort.verb.map((v) => v.ord).join(', ').replace(/, (?=[^,]*$)/, ' och ')} {kort.resten}<br /><span class="dov">{kort.via}</span></p>
-					{:else if k === 'open scen.webp'}
-						<img src="/bilder/profil-900.webp" alt="Nicole Boman på en mörk scen i skinnjacka med mobilen i handen" />
+					{:else if k === `open ${bild.fil}`}
+						<img src={bild.src} alt={bild.alt} style:object-position={bild.pos} style:aspect-ratio={bild.ratio} class:hog={bild.ratio === '4 / 5'} />
 					{:else if k === 'ls länkar/'}
 						<ul class="ls">
 							{#each kort.verb as v (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer">{v.ord.toLowerCase()}/<span class="sr-only"> {kort.nyFlik}</span></a></li>{/each}
@@ -155,6 +160,9 @@
 		object-fit: cover;
 		object-position: 58% 45%;
 		margin: 8px 0 14px;
+	}
+	img.hog {
+		width: min(240px, 60%);
 	}
 	.ls {
 		display: flex;

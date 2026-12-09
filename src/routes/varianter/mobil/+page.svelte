@@ -13,7 +13,7 @@
 		redo = true;
 	});
 	const fraga = $derived.by(() => {
-		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h];
+		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h, lek.b];
 		return somFraga();
 	});
 	$effect(() => {

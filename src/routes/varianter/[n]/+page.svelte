@@ -27,7 +27,7 @@
 		redo = true;
 	});
 	const fraga = $derived.by(() => {
-		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h];
+		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h, lek.b];
 		const q = somFraga();
 		return q ? `?${q}` : '';
 	});
@@ -43,7 +43,7 @@
 
 <svelte:head><title>{v.namn} – varianter</title><meta name="robots" content="noindex" /></svelte:head>
 
-<div class="lek" style={lekStil()}>{#key v.id}<Variant />{/key}</div>
+<div class="lek" style={lekStil()}>{#key `${v.id}-${lek.b}`}<Variant />{/key}</div>
 
 {#if !iRam}<LekPanel />{/if}
 

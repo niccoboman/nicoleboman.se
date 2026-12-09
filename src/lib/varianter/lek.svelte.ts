@@ -41,7 +41,17 @@ export const horn = [
 	{ id: 'mjuk', namn: 'Mjuka', varde: '22px' }
 ] as const;
 
-export const standard = { p: 'rod', t: 'anton', c: 'upp', s: 'rak', j: 'v', h: 'rund' };
+// Bilden som terminalen öppnar (open …). Bara godkända bilder ur static/bilder.
+export const bilder = [
+	{ id: 'scen', namn: 'Scen', fil: 'scen.webp', src: '/bilder/profil-900.webp', alt: 'Nicole Boman på en mörk scen i skinnjacka med mobilen i handen', pos: '58% 45%', ratio: '3 / 2' },
+	{ id: 'svartvit', namn: 'Scen svartvit', fil: 'scen-svartvit.webp', src: '/bilder/scen-bw-1200.webp', alt: 'Nicole Boman på scen, svartvitt', pos: '50% 28%', ratio: '3 / 2' },
+	{ id: 'publik', namn: 'Med publik', fil: 'publik.webp', src: '/bilder/publik-900.webp', alt: 'Nicole Boman föreläser omgiven av publik', pos: '50% 30%', ratio: '4 / 5' },
+	{ id: 'portratt', namn: 'Porträtt', fil: 'portratt.webp', src: '/bilder/portratt-900.webp', alt: 'Porträtt av Nicole Boman i rosa randig skjorta', pos: '50% 18%', ratio: '4 / 5' },
+	{ id: 'ingen', namn: 'Ingen bild', fil: '', src: '', alt: '', pos: '', ratio: '' }
+] as const;
+export const valdBild = () => bilder.find((b) => b.id === lek.b) ?? bilder[0];
+
+export const standard = { p: 'rod', t: 'anton', c: 'upp', s: 'rak', j: 'v', h: 'rund', b: 'scen' };
 export const lek = $state({ ...standard });
 
 const hitta = <T extends { id: string }>(lista: readonly T[], id: string) => lista.find((x) => x.id === id) ?? lista[0];
