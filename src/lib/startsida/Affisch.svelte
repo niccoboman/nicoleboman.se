@@ -1,13 +1,18 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { kort } from './innehall';
-	import { lek } from './lek.svelte';
+	import type { Sprak } from '$lib/i18n';
+	import { text } from '$lib/i18n';
+
+	// Den röda affischen (variant 3a). Används inte just nu – byt i src/lib/startsida/val.ts.
+	let { sprak }: { sprak: Sprak } = $props();
+	const g = $derived(text[sprak]);
+	const t = $derived(g.start);
 	// Fotot som syns inuti bokstäverna i det ord man pekar på (background-clip: text). Fotot är orört.
 	const bilder = ['/bilder/profil-1600.webp', '/bilder/publik-1600.webp', '/bilder/portratt-1600.webp'];
 	const pos = ['60% 40%', '50% 30%', '50% 22%'];
 	let aktiv = $state<number | null>(null);
 
-	// Mobil (ingen mus eller smal skärm): fotot glider lugnt från ord till ord av sig självt.
+	// Mobil (ingen mus eller smal skärm): fotot glider lugnt genom orden ett varv och stannar (WCAG 2.2.2).
 	// Reducerad rörelse: inget byte, orden står krämvita.
 	let automatisk = false;
 	onMount(() => {
@@ -16,11 +21,16 @@
 		automatisk = true;
 		let i = 0;
 		aktiv = 0;
-		const t = setInterval(() => {
-			i = (i + 1) % 3;
+		const tid = setInterval(() => {
+			i += 1;
+			if (i > 2) {
+				clearInterval(tid);
+				aktiv = null;
+				return;
+			}
 			aktiv = i;
 		}, 2600);
-		return () => clearInterval(t);
+		return () => clearInterval(tid);
 	});
 	const peka = (i: number | null) => {
 		if (!automatisk) aktiv = i;
@@ -44,12 +54,8 @@
 		const px = Math.min((plats / bredast) * 100, window.innerHeight * 0.23);
 		storlek = `${Math.floor(px)}px`;
 	}
-	$effect(() => {
-		// Läs valen så att effekten körs om när de ändras
-		void [lek.t, lek.c, lek.s];
-		anpassa();
-	});
 	onMount(() => {
+		anpassa();
 		const r = () => anpassa();
 		addEventListener('resize', r);
 		return () => removeEventListener('resize', r);
@@ -58,12 +64,12 @@
 
 <div class="affisch">
 	<header class="topp">
-		<h1 class="namn">{kort.namn[0]} <em>{kort.namn[1]}</em></h1>
-		<p class="via">{kort.via}</p>
+		<h1 class="namn">Nicole <em>Boman</em></h1>
+		<p class="via">{t.via}</p>
 	</header>
 
 	<ul class="verb" bind:this={lista} style:--storlek={storlek} onmouseleave={() => peka(null)}>
-		{#each kort.verb as v, i (v.href)}
+		{#each t.verb as v, i (v.href)}
 			<li>
 				<a
 					href={v.href}
@@ -74,16 +80,17 @@
 					style:--pos={pos[i]}
 					onmouseenter={() => peka(i)}
 					onfocus={() => (aktiv = i)}
-					onblur={() => (aktiv = null)}>{v.ord.charAt(0).toUpperCase() + v.ord.slice(1)}<span class="sr-only"> {kort.nyFlik}</span></a
+					onblur={() => (aktiv = null)}>{v.ord.charAt(0).toUpperCase() + v.ord.slice(1)}<span class="sr-only"> {g.nyFlik}</span></a
 				>
 			</li>
 		{/each}
 	</ul>
 
 	<footer class="nere">
-		<p class="resten"><em>{kort.resten}</em></p>
+		<p class="resten"><em>{t.resten}</em></p>
 		<p class="lankar">
-			{#each kort.lankar as l (l.href)}<a href={l.href} target="_blank" rel="noopener noreferrer">{l.text}<span class="sr-only"> {kort.nyFlik}</span></a>{/each}
+			<a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> {g.nyFlik}</span></a>
+			<a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer">Substack<span class="sr-only"> {g.nyFlik}</span></a>
 		</p>
 	</footer>
 </div>

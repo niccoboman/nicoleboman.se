@@ -35,7 +35,18 @@ export const text = {
 			],
 			och: 'and',
 			resten: 'with AI and agents.',
-			via: 'AI consultant at Studio Stén. Talks in English and Swedish.'
+			via: 'AI consultant at Studio Stén. Talks in English and Swedish.',
+			// Terminalen på startsidan
+			terminal: {
+				senast: 'Last login: today on ttys001',
+				vem: 'whoami',
+				gor: 'cat what-i-do.txt',
+				bild: 'open stage.webp',
+				lankar: 'ls links/',
+				lankNamn: ['speaks/', 'teaches/', 'builds/'],
+				bildAlt: 'Nicole Boman on stage in a leather jacket, black and white',
+				hoppa: 'Show everything'
+			}
 		}
 	},
 
@@ -58,7 +69,17 @@ export const text = {
 			],
 			och: 'och',
 			resten: 'med AI och agenter.',
-			via: 'AI-konsult i Studio Stén. Föreläser på svenska och engelska.'
+			via: 'AI-konsult i Studio Stén. Föreläser på svenska och engelska.',
+			terminal: {
+				senast: 'Last login: i dag på ttys001',
+				vem: 'whoami',
+				gor: 'cat gör.txt',
+				bild: 'open scen.webp',
+				lankar: 'ls länkar/',
+				lankNamn: ['föreläser/', 'utbildar/', 'bygger/'],
+				bildAlt: 'Nicole Boman på scen i skinnjacka, svartvitt',
+				hoppa: 'Visa allt'
+			}
 		}
 	}
 } as const;
