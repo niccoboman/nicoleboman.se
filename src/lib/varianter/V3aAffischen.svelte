@@ -1,9 +1,29 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { kort } from './innehall';
 	// Fotot som syns inuti bokstäverna i det ord man pekar på (background-clip: text). Fotot är orört.
 	const bilder = ['/bilder/profil-1600.webp', '/bilder/publik-1600.webp', '/bilder/portratt-1600.webp'];
 	const pos = ['60% 40%', '50% 30%', '50% 22%'];
 	let aktiv = $state<number | null>(null);
+
+	// Mobil (ingen mus eller smal skärm): fotot glider lugnt från ord till ord av sig självt.
+	// Reducerad rörelse: inget byte, orden står krämvita.
+	let automatisk = false;
+	onMount(() => {
+		const smal = matchMedia('(hover: none), (max-width: 720px)').matches;
+		if (!smal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		automatisk = true;
+		let i = 0;
+		aktiv = 0;
+		const t = setInterval(() => {
+			i = (i + 1) % 3;
+			aktiv = i;
+		}, 2600);
+		return () => clearInterval(t);
+	});
+	const peka = (i: number | null) => {
+		if (!automatisk) aktiv = i;
+	};
 </script>
 
 <div class="affisch">
@@ -12,7 +32,7 @@
 		<p class="via">{kort.via}</p>
 	</header>
 
-	<ul class="verb" onmouseleave={() => (aktiv = null)}>
+	<ul class="verb" onmouseleave={() => peka(null)}>
 		{#each kort.verb as v, i (v.href)}
 			<li>
 				<a
@@ -22,7 +42,7 @@
 					class:aktiv={aktiv === i}
 					style:--bild={`url(${bilder[i]})`}
 					style:--pos={pos[i]}
-					onmouseenter={() => (aktiv = i)}
+					onmouseenter={() => peka(i)}
 					onfocus={() => (aktiv = i)}
 					onblur={() => (aktiv = null)}>{v.ord}<span class="sr-only"> {kort.nyFlik}</span></a
 				>
@@ -76,7 +96,7 @@
 		display: inline-block;
 		font-family: 'Anton', 'Antonio', sans-serif;
 		text-transform: uppercase;
-		font-size: min(19.5vw, 23svh);
+		font-size: min(25vw, 23svh);
 		line-height: 0.9;
 		letter-spacing: -0.01em;
 		color: #f6f4ef;
@@ -86,7 +106,7 @@
 		background-position: var(--pos);
 		-webkit-background-clip: text;
 		background-clip: text;
-		transition: color 0.5s ease;
+		transition: color 0.9s ease;
 	}
 	.verb a.aktiv {
 		color: transparent;

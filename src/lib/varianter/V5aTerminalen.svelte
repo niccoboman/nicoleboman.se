@@ -3,13 +3,17 @@
 	import { kort } from './innehall';
 
 	// Kommandona skrivs fram ett tecken i taget; svaret syns direkt efter. Reducerad rörelse: allt syns på en gång.
-	const kommandon = ['whoami', 'cat gör.txt', 'open scen.webp', 'ls länkar/'];
+	// inbaddad: utan egen bakgrund (för rutan ovanpå affischen).
+	// tillAffisch: sista kommandot är "open affisch" och då anropas onKlar.
+	let { inbaddad = false, tillAffisch = false, onKlar = () => {} }: { inbaddad?: boolean; tillAffisch?: boolean; onKlar?: () => void } = $props();
+	const kommandon = tillAffisch ? ['whoami', 'cat gör.txt', 'ls länkar/', 'open affisch'] : ['whoami', 'cat gör.txt', 'open scen.webp', 'ls länkar/'];
 	let steg = $state(0); // hur många kommandon som är klara
 	let skrivet = $state(''); // det som skrivits av pågående kommando
 
 	onMount(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			steg = kommandon.length;
+			if (tillAffisch) onKlar();
 			return;
 		}
 		let stopp = false;
@@ -26,13 +30,14 @@
 				steg = k + 1;
 				await vanta(900);
 			}
+			if (!stopp && tillAffisch) onKlar();
 		})();
 		return () => (stopp = true);
 	});
 	const prompt = 'nicole@studiosten ~ %';
 </script>
 
-<div class="bord">
+<div class="bord" class:inbaddad>
 	<div class="fonster">
 		<div class="list" aria-hidden="true"><span></span><span></span><span></span><b>nicole — zsh</b></div>
 		<div class="skal">
@@ -41,17 +46,19 @@
 			{#each kommandon as k, i (k)}
 				{#if steg > i}
 					<p aria-hidden="true"><span class="prompt">{prompt}</span> {k}</p>
-					{#if i === 0}
+					{#if k === 'whoami'}
 						<h1 class="namn">{kort.namn[0]} <em>{kort.namn[1]}</em></h1>
-					{:else if i === 1}
+					{:else if k === 'cat gör.txt'}
 						<p class="svar">{kort.verb.map((v) => v.ord).join(', ').replace(/, (?=[^,]*$)/, ' och ')} {kort.resten}<br /><span class="dov">{kort.via}</span></p>
-					{:else if i === 2}
+					{:else if k === 'open scen.webp'}
 						<img src="/bilder/profil-900.webp" alt="Nicole Boman på en mörk scen i skinnjacka med mobilen i handen" />
-					{:else}
+					{:else if k === 'ls länkar/'}
 						<ul class="ls">
 							{#each kort.verb as v (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer">{v.ord.toLowerCase()}/<span class="sr-only"> {kort.nyFlik}</span></a></li>{/each}
 							{#each kort.lankar as l (l.href)}<li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.text.toLowerCase()}<span class="sr-only"> {kort.nyFlik}</span></a></li>{/each}
 						</ul>
+					{:else}
+						<p class="dov">Öppnar affisch…</p>
 					{/if}
 				{:else if steg === i}
 					<p aria-hidden="true"><span class="prompt">{prompt}</span> {skrivet}<span class="markor"></span></p>
@@ -71,6 +78,11 @@
 		place-items: center;
 		padding: 40px clamp(10px, 4vw, 56px) 72px;
 		background: #e9e5de;
+	}
+	.bord.inbaddad {
+		min-height: 0;
+		padding: 0;
+		background: none;
 	}
 	.fonster {
 		width: min(920px, 100%);

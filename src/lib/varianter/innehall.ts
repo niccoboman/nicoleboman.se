@@ -16,15 +16,8 @@ export const kort = {
 };
 
 export const varianter = [
-	{ id: '1', namn: 'Visitkortet', ide: 'Ett riktigt kort av tjockt papper. Vänd det och scenbilden finns på baksidan.' },
-	{ id: '2', namn: 'Kontaktarket', ide: 'Fotografens kontaktark från scenen. En ruta inringad med rödpenna.' },
-	{ id: '3', namn: 'Verben', ide: 'Tre ord som fyller skärmen. Peka på ett och bilden från just det dyker upp.' },
-	{ id: '3a', namn: 'Verben: Affischen', ide: 'Röd affisch, smala versaler. Peka på ett ord och fotot syns inuti bokstäverna.' },
-	{ id: '3b', namn: 'Verben: Triptyken', ide: 'Tre paneler, en per verb. Den du pekar på öppnar sig, de andra drar ihop sig.' },
-	{ id: '3c', namn: 'Verben: Meningen', ide: 'En enda stor mening. Peka på ett verb och en bild följer med pekaren.' },
-	{ id: '4', namn: 'Strålkastaren', ide: 'Svart scen. En strålkastare följer musen och lyser fram dig.' },
-	{ id: '5', namn: 'README', ide: 'Sajten som en textfil, så som du skriver till dina agenter.' },
-	{ id: '5a', namn: 'README: Terminalen', ide: 'Ett terminalfönster som skriver fram dig: whoami, cat, ls.' },
-	{ id: '5b', namn: 'README: Prompten', ide: '"Vem är Nicole Boman?" Svaret skrivs fram, följdfrågorna är länkarna.' },
-	{ id: '5c', namn: 'README: nicole.yaml', ide: 'En konfigurationsfil i affischstorlek. Bara typografi.' }
+	{ id: '3a', namn: 'Affischen', ide: 'Röd affisch, smala versaler. Peka på ett ord och fotot syns inuti bokstäverna. På mobilen glider fotot själv från ord till ord.' },
+	{ id: '5a', namn: 'Terminalen', ide: 'Ett terminalfönster som skriver fram dig: whoami, cat, open, ls.' },
+	{ id: 'k1', namn: 'Affischen med terminal', ide: 'Affischen är sidan. En liten >_ i hörnet (eller tangenten >) öppnar terminalen ovanpå.' },
+	{ id: 'k2', namn: 'Terminalen till affischen', ide: 'Sidan börjar som terminalen. Sista kommandot "open affisch" tänder den röda affischen. Går att hoppa över.' }
 ];
