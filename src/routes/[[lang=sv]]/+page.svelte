@@ -16,18 +16,18 @@
 	<link rel="alternate" hreflang="sv" href="https://www.nicoleboman.com/sv" />
 </svelte:head>
 
-<!-- Visitkortet: porträttet och tre rader. Inget mer. -->
+<!-- Visitkortet: scenbilden och tre rader. Inget mer. -->
 <section class="kort mx-auto my-auto grid w-full max-w-[1100px] items-center gap-10 px-[clamp(20px,4vw,56px)] pt-[clamp(32px,8vh,96px)] md:grid-cols-12 md:gap-12">
 	<figure class="md:col-span-5">
 		<img
-			src="/bilder/portratt-900.webp"
-			srcset="/bilder/portratt-900.webp 900w, /bilder/portratt-1600.webp 1600w"
-			sizes="(min-width: 768px) 420px, 100vw"
-			alt={t.portrattAlt}
-			width="900"
-			height="1350"
+			src="/bilder/profil-900.webp"
+			srcset="/bilder/profil-900.webp 900w, /bilder/profil-1600.webp 1600w"
+			sizes="(min-width: 768px) 840px, 200vw"
+			alt={t.bildAlt}
+			width="1600"
+			height="1067"
 			fetchpriority="high"
-			class="aspect-[4/5] w-full max-w-[420px] object-cover object-[50%_20%]"
+			class="aspect-[4/5] w-full max-w-[420px] object-cover object-[54%_50%]"
 		/>
 	</figure>
 

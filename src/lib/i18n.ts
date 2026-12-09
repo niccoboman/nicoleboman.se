@@ -26,7 +26,7 @@ export const text = {
 		start: {
 			titel: 'Nicole Boman – speaks, teaches and builds with AI and agents',
 			beskrivning: 'Nicole Boman speaks, teaches and builds with AI and agents. AI consultant at Studio Stén, Sweden.',
-			portrattAlt: 'Portrait of Nicole Boman in a pink striped shirt against a woven wall hanging',
+			bildAlt: 'Nicole Boman on a dark stage in a leather jacket, holding her phone',
 			// Varje verb länkar till Studio Sténs sida för just det
 			verb: [
 				{ ord: 'Speaks', href: 'https://studiosten.se/en/speaker' },
@@ -86,7 +86,7 @@ export const text = {
 		start: {
 			titel: 'Nicole Boman – föreläser, utbildar och bygger med AI och agenter',
 			beskrivning: 'Nicole Boman föreläser, utbildar och bygger med AI och agenter. AI-konsult i Studio Stén.',
-			portrattAlt: 'Porträtt av Nicole Boman i rosa randig skjorta framför en vävd bonad',
+			bildAlt: 'Nicole Boman på en mörk scen i skinnjacka med mobilen i handen',
 			verb: [
 				{ ord: 'Föreläser', href: 'https://studiosten.se/forsta' },
 				{ ord: 'utbildar', href: 'https://studiosten.se/kunna' },
