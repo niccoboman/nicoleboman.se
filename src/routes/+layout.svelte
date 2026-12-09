@@ -6,6 +6,8 @@
 	let { children } = $props();
 
 	const isHub = $derived(page.url.pathname.startsWith('/hub'));
+	// Designvarianterna (tillfälliga) styr hela sidan själva
+	const isVariant = $derived(page.url.pathname.startsWith('/varianter'));
 
 	const sprak = $derived(sprakFran(page.params.lang));
 	const t = $derived(text[sprak]);
@@ -32,7 +34,7 @@
 	{/if}
 </svelte:head>
 
-{#if isHub}
+{#if isHub || isVariant}
 	{@render children()}
 {:else}
 	<!-- Visitkortet: inget sidhuvud, ingen meny. Innehållet och en tyst rad längst ner. -->
