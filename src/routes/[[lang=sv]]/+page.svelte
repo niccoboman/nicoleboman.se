@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { text, sprakFran, lank } from '$lib/i18n';
+	import { text, sprakFran } from '$lib/i18n';
 
 	const sprak = $derived(sprakFran(page.params.lang));
 	const g = $derived(text[sprak]);
@@ -48,7 +48,6 @@
 		<ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
 			<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer" class="lank">LinkedIn<span class="sr-only"> {g.nyFlik}</span></a></li>
 			<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer" class="lank">Substack<span class="sr-only"> {g.nyFlik}</span></a></li>
-			<li><a href={lank(sprak, '/press')} class="lank">{t.press}</a></li>
 		</ul>
 	</div>
 </section>

@@ -10,7 +10,7 @@
 	const sprak = $derived(sprakFran(page.params.lang));
 	const t = $derived(text[sprak]);
 
-	// Samma sida på det andra språket: / <-> /sv, /press <-> /sv/press
+	// Samma sida på det andra språket: / <-> /sv
 	const andraSprak = $derived.by(() => {
 		const sti = page.url.pathname;
 		if (sprak === 'sv') return sti.replace(/^\/sv/, '') || '/';
