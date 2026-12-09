@@ -1,0 +1,176 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { kort } from './innehall';
+
+	// Kommandona skrivs fram ett tecken i taget; svaret syns direkt efter. Reducerad rörelse: allt syns på en gång.
+	const kommandon = ['whoami', 'cat gör.txt', 'open scen.webp', 'ls länkar/'];
+	let steg = $state(0); // hur många kommandon som är klara
+	let skrivet = $state(''); // det som skrivits av pågående kommando
+
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			steg = kommandon.length;
+			return;
+		}
+		let stopp = false;
+		const vanta = (ms: number) => new Promise((r) => setTimeout(r, ms));
+		(async () => {
+			await vanta(700);
+			for (let k = 0; k < kommandon.length && !stopp; k++) {
+				for (const tecken of kommandon[k]) {
+					skrivet += tecken;
+					await vanta(70 + Math.random() * 60);
+				}
+				await vanta(350);
+				skrivet = '';
+				steg = k + 1;
+				await vanta(900);
+			}
+		})();
+		return () => (stopp = true);
+	});
+	const prompt = 'nicole@studiosten ~ %';
+</script>
+
+<div class="bord">
+	<div class="fonster">
+		<div class="list" aria-hidden="true"><span></span><span></span><span></span><b>nicole — zsh</b></div>
+		<div class="skal">
+			<p class="dov" aria-hidden="true">Last login: i dag på ttys001</p>
+
+			{#each kommandon as k, i (k)}
+				{#if steg > i}
+					<p aria-hidden="true"><span class="prompt">{prompt}</span> {k}</p>
+					{#if i === 0}
+						<h1 class="namn">{kort.namn[0]} <em>{kort.namn[1]}</em></h1>
+					{:else if i === 1}
+						<p class="svar">{kort.verb.map((v) => v.ord).join(', ').replace(/, (?=[^,]*$)/, ' och ')} {kort.resten}<br /><span class="dov">{kort.via}</span></p>
+					{:else if i === 2}
+						<img src="/bilder/profil-900.webp" alt="Nicole Boman på en mörk scen i skinnjacka med mobilen i handen" />
+					{:else}
+						<ul class="ls">
+							{#each kort.verb as v (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer">{v.ord.toLowerCase()}/<span class="sr-only"> {kort.nyFlik}</span></a></li>{/each}
+							{#each kort.lankar as l (l.href)}<li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.text.toLowerCase()}<span class="sr-only"> {kort.nyFlik}</span></a></li>{/each}
+						</ul>
+					{/if}
+				{:else if steg === i}
+					<p aria-hidden="true"><span class="prompt">{prompt}</span> {skrivet}<span class="markor"></span></p>
+				{/if}
+			{/each}
+			{#if steg === kommandon.length}
+				<p aria-hidden="true"><span class="prompt">{prompt}</span> <span class="markor"></span></p>
+			{/if}
+		</div>
+	</div>
+</div>
+
+<style>
+	.bord {
+		min-height: 100svh;
+		display: grid;
+		place-items: center;
+		padding: 40px clamp(10px, 4vw, 56px) 72px;
+		background: #e9e5de;
+	}
+	.fonster {
+		width: min(920px, 100%);
+		background: #121110;
+		color: #e9e4da;
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: 0 30px 70px -24px rgb(30 20 10 / 0.55);
+		font: 400 clamp(13px, 1.2vw, 16px) / 1.7 'Fragment Mono', ui-monospace, monospace;
+	}
+	.list {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		padding: 11px 14px;
+		background: #1d1b1a;
+	}
+	.list span {
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: #3a3735;
+	}
+	.list span:first-child {
+		background: #d22b2b;
+	}
+	.list b {
+		flex: 1;
+		text-align: center;
+		font-weight: 400;
+		color: #8f8880;
+		margin-right: 40px;
+	}
+	.skal {
+		padding: 18px clamp(14px, 2.4vw, 28px) 26px;
+		min-height: 520px;
+	}
+	.skal > * + * {
+		margin-top: 6px;
+	}
+	.prompt {
+		color: #ee5149;
+	}
+	.dov {
+		color: #8f8880;
+	}
+	.namn {
+		font-family: 'Bodoni Moda', serif;
+		font-weight: 800;
+		font-variation-settings: 'opsz' 18;
+		font-size: clamp(2.4rem, 6vw, 4.6rem);
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		margin: 8px 0 14px;
+	}
+	.namn em {
+		color: #ee5149;
+		font-weight: 500;
+	}
+	.svar {
+		margin-bottom: 12px;
+	}
+	img {
+		width: min(380px, 80%);
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		object-position: 58% 45%;
+		margin: 8px 0 14px;
+	}
+	.ls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+		margin-bottom: 8px;
+	}
+	.ls a {
+		color: #e9e4da;
+		text-decoration: underline;
+		text-decoration-color: #ee5149;
+		text-underline-offset: 0.3em;
+	}
+	.ls a:hover {
+		color: #ee5149;
+	}
+	.markor {
+		display: inline-block;
+		width: 0.6em;
+		height: 1.15em;
+		vertical-align: -0.2em;
+		background: #e9e4da;
+		animation: blink 1.1s steps(1) infinite;
+	}
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.markor {
+			animation: none;
+		}
+	}
+</style>

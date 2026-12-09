@@ -1,27 +1,36 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import type { Component } from 'svelte';
 	import { varianter } from '$lib/varianter/innehall';
 	import V1 from '$lib/varianter/V1Visitkortet.svelte';
 	import V2 from '$lib/varianter/V2Kontaktarket.svelte';
 	import V3 from '$lib/varianter/V3Verben.svelte';
+	import V3a from '$lib/varianter/V3aAffischen.svelte';
+	import V3b from '$lib/varianter/V3bTriptyken.svelte';
+	import V3c from '$lib/varianter/V3cMeningen.svelte';
 	import V4 from '$lib/varianter/V4Stralkastaren.svelte';
 	import V5 from '$lib/varianter/V5Readme.svelte';
+	import V5a from '$lib/varianter/V5aTerminalen.svelte';
+	import V5b from '$lib/varianter/V5bPrompten.svelte';
+	import V5c from '$lib/varianter/V5cYaml.svelte';
 
-	const komponenter = [V1, V2, V3, V4, V5];
-	const n = $derived(Math.min(5, Math.max(1, Number(page.params.n) || 1)));
-	const v = $derived(varianter[n - 1]);
-	const Variant = $derived(komponenter[n - 1]);
+	const komponenter: Record<string, Component<any>> = { '1': V1, '2': V2, '3': V3, '3a': V3a, '3b': V3b, '3c': V3c, '4': V4, '5': V5, '5a': V5a, '5b': V5b, '5c': V5c };
+	const i = $derived(Math.max(0, varianter.findIndex((x) => x.id === page.params.n)));
+	const v = $derived(varianter[i]);
+	const Variant = $derived(komponenter[v.id]);
+	const forra = $derived(varianter[(i - 1 + varianter.length) % varianter.length].id);
+	const nasta = $derived(varianter[(i + 1) % varianter.length].id);
 </script>
 
-<svelte:head><title>{n}. {v.namn} – varianter</title><meta name="robots" content="noindex" /></svelte:head>
+<svelte:head><title>{v.id}. {v.namn} – varianter</title><meta name="robots" content="noindex" /></svelte:head>
 
-<Variant />
+{#key v.id}<Variant />{/key}
 
 <!-- Liten etikett så att varianten syns i skärmdumpar och går att bläddra -->
 <nav aria-label="Varianter" class="variant-etikett">
-	<a href={`/varianter/${n === 1 ? 5 : n - 1}`} aria-label="Föregående variant">←</a>
-	<a href="/varianter">{n}/5 · {v.namn}</a>
-	<a href={`/varianter/${n === 5 ? 1 : n + 1}`} aria-label="Nästa variant">→</a>
+	<a href={`/varianter/${forra}`} aria-label="Föregående variant">←</a>
+	<a href="/varianter">{v.id} · {v.namn}</a>
+	<a href={`/varianter/${nasta}`} aria-label="Nästa variant">→</a>
 </nav>
 
 <style>
