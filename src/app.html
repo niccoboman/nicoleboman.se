@@ -11,13 +11,8 @@
 		<!-- Scroll-animationer bara när JavaScript körs; annars syns allt direkt -->
 		<script>
 			document.documentElement.classList.add('js');
-			// Ljust läge är standard. Sätts före första renderingen så att sidan inte blinkar.
-			// Bara den som själv valt mörkt läge (sparat i localStorage) får mörkt.
-			var tema = 'ljus';
-			try {
-				if (localStorage.getItem('tema') === 'mork') tema = 'mork';
-			} catch (e) {}
-			if (tema === 'mork') document.documentElement.dataset.tema = 'mork';
+			// Mörkt läge är borttaget (dec 2026); rensa ett gammalt val så att ingen fastnar i det.
+			try { localStorage.removeItem('tema'); } catch (e) {}
 		</script>
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />

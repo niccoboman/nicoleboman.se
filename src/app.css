@@ -184,3 +184,6 @@
 .citatrad::-webkit-scrollbar { display: none; }
 .citatrad:focus-visible { outline: 1px solid #f6f4ef; outline-offset: 6px; }
 
+
+/* Visitkortet (dec 2026): foten är liten och tyst */
+.publik .fot { font-size: 0.875rem; }

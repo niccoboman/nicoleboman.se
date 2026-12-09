@@ -1,8 +1,7 @@
 <script lang="ts">
 	import '../app.css';
-	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { text, sprakFran, lank } from '$lib/i18n';
+	import { text, sprakFran } from '$lib/i18n';
 
 	let { children } = $props();
 
@@ -11,52 +10,12 @@
 	const sprak = $derived(sprakFran(page.params.lang));
 	const t = $derived(text[sprak]);
 
-	const nav = $derived([
-		{ href: lank(sprak, '/#om'), label: t.nav.om },
-		{ href: lank(sprak, '/#kontakt'), label: t.nav.kontakt }
-	]);
-
-	// Samma sida på det andra språket: / <-> /sv
+	// Samma sida på det andra språket: / <-> /sv, /press <-> /sv/press
 	const andraSprak = $derived.by(() => {
 		const sti = page.url.pathname;
 		if (sprak === 'sv') return sti.replace(/^\/sv/, '') || '/';
-		return page.params.lang === undefined && page.route.id?.startsWith('/[[lang=sv]]') ? lank('sv', sti) : '/sv';
+		return sti === '/' ? '/sv' : `/sv${sti}`;
 	});
-
-	// Ljust/mörkt läge. Startläget sätts redan i app.html; här läser vi av det och låter besökaren byta.
-	let mork = $state(false);
-	onMount(() => {
-		mork = document.documentElement.dataset.tema === 'mork';
-	});
-	function vaxlaTema() {
-		mork = !mork;
-		if (mork) document.documentElement.dataset.tema = 'mork';
-		else delete document.documentElement.dataset.tema;
-		try {
-			localStorage.setItem('tema', mork ? 'mork' : 'ljus');
-		} catch {}
-	}
-
-	// Mobilmenyn: lås sidan bakom, flytta fokus in och tillbaka till knappen när den stängs.
-	let menyOppen = $state(false);
-	let menyKnapp = $state<HTMLButtonElement>();
-	let stangKnapp = $state<HTMLButtonElement>();
-	function stangMeny() {
-		menyOppen = false;
-		// Lås upp direkt, innan länkens hopp körs, annars scrollar sidan inte dit.
-		document.documentElement.style.overflow = '';
-		menyKnapp?.focus({ preventScroll: true });
-	}
-	$effect(() => {
-		document.documentElement.style.overflow = menyOppen ? 'hidden' : '';
-		if (menyOppen) stangKnapp?.focus();
-	});
-
-	// Lägg till TikTok, YouTube m.m. här när kanalerna finns.
-	const kanaler = [
-		{ href: 'https://www.linkedin.com/in/nicole-boman/', label: 'LinkedIn' },
-		{ href: 'https://bomannicole.substack.com/', label: 'Substack' }
-	];
 </script>
 
 <svelte:head>
@@ -76,138 +35,24 @@
 {#if isHub}
 	{@render children()}
 {:else}
-	<div class="publik font-arkiv">
+	<!-- Visitkortet: inget sidhuvud, ingen meny. Innehållet och en tyst rad längst ner. -->
+	<div class="publik flex min-h-svh flex-col font-arkiv">
 		<a
 			href="#innehall"
-			class="etikett sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-svart focus:px-3 focus:py-2 focus:text-krita"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-svart focus:px-3 focus:py-2 focus:text-krita"
 			>{t.hoppa}</a
 		>
 
-		<header class="flex items-center justify-between gap-x-6 px-[clamp(16px,3vw,40px)] pt-5">
-			<a href={lank(sprak, '/')} class="etikett inline-block whitespace-nowrap py-1.5 text-svart no-underline">Nicole Boman</a>
-
-			<!-- Mobil: en knapp som öppnar en helskärmsmeny -->
-			<button
-				bind:this={menyKnapp}
-				type="button"
-				onclick={() => (menyOppen = true)}
-				aria-expanded={menyOppen}
-				aria-controls="mobilmeny"
-				class="etikett streck inline-block cursor-pointer py-1.5 text-svart md:hidden">{t.meny.oppna}</button
-			>
-
-			<!-- Desktop: allt på en rad -->
-			<nav aria-label={t.huvudmeny} class="ml-auto hidden gap-x-[clamp(14px,2.4vw,32px)] md:flex">
-				{#each nav as l (l.href)}
-					<a href={l.href} class="etikett streck inline-block py-1.5 text-svart">{l.label}</a>
-				{/each}
-			</nav>
-			<div class="hidden items-center gap-[clamp(14px,2.4vw,32px)] md:flex">
-				<a
-					href={andraSprak}
-					hreflang={t.sprakbyte.lang}
-					lang={t.sprakbyte.lang}
-					class="etikett streck inline-block py-1.5 text-svart"
-					>{t.sprakbyte.etikett}<span class="sr-only"> – {t.sprakbyte.namn}</span></a
-				>
-			</div>
-		</header>
-
-		{#if menyOppen}
-			<div
-				id="mobilmeny"
-				role="dialog"
-				aria-modal="true"
-				aria-label={t.huvudmeny}
-				tabindex="-1"
-				onkeydown={(e) => e.key === 'Escape' && stangMeny()}
-				class="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-krita px-[clamp(16px,3vw,40px)] pb-8 pt-5 md:hidden"
-			>
-				<div class="flex items-center justify-between">
-					<a href={lank(sprak, '/')} onclick={stangMeny} class="etikett inline-block py-1.5 text-svart no-underline">Nicole Boman</a>
-					<button bind:this={stangKnapp} type="button" onclick={stangMeny} class="etikett streck inline-block cursor-pointer py-1.5 text-svart"
-						>{t.meny.stang}</button
-					>
-				</div>
-				<nav aria-label={t.huvudmeny} class="mt-auto">
-					<ul>
-						{#each nav as l (l.href)}
-							<li>
-								<a href={l.href} onclick={stangMeny} class="jatte block py-1 text-[clamp(3.2rem,16vw,6rem)] leading-[1.05] text-svart no-underline"
-									>{l.label}</a
-								>
-							</li>
-						{/each}
-					</ul>
-				</nav>
-				<div class="mt-12 flex items-center justify-between border-t border-svart pt-5">
-					<button type="button" onclick={vaxlaTema} class="etikett streck inline-block cursor-pointer py-1.5 text-svart">
-						{mork ? t.tema.tillLjus : t.tema.tillMork}
-					</button>
-					<a
-						href={andraSprak}
-						onclick={stangMeny}
-						hreflang={t.sprakbyte.lang}
-						lang={t.sprakbyte.lang}
-						class="etikett streck inline-block py-1.5 text-svart"
-						>{t.sprakbyte.etikett}<span class="sr-only"> – {t.sprakbyte.namn}</span></a
-					>
-				</div>
-			</div>
-		{/if}
-
-		<main id="innehall" tabindex="-1" class="outline-none">
+		<main id="innehall" tabindex="-1" class="flex flex-1 flex-col outline-none">
 			{@render children()}
 		</main>
 
-		<!-- Kontakt: svart fot -->
-		<footer id="kontakt" class="relative mt-[clamp(120px,18vh,200px)] scroll-mt-0 overflow-hidden bg-svart text-krita">
-			<div class="relative z-10 px-[clamp(16px,3vw,40px)] pt-[clamp(64px,12vh,140px)]">
-				<div class="grid gap-10 md:grid-cols-12 md:gap-8">
-					<figure class="bild md:col-span-3 max-md:w-1/2">
-						<img
-							src="/bilder/publik-900.webp"
-							alt=""
-							width="900"
-							height="1125"
-							loading="lazy"
-							class="aspect-[3/4] w-full object-cover"
-						/>
-					</figure>
-					<div class="md:col-span-6 md:col-start-5">
-						<h2 class="jatte text-[clamp(2.8rem,5vw,5.5rem)]">{t.kontakt.rubrik}</h2>
-						<ul class="mt-6 text-[1rem] leading-[1.65] text-krita/70">
-								{#each t.kontakt.sprakResor.split(' · ') as rad (rad)}<li>{rad}</li>{/each}
-							</ul>
-						<a
-							href="https://www.linkedin.com/in/nicole-boman/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="ingress lank mt-10 inline-block !text-krita hover:!text-rod"
-							>{t.kontakt.linkedin}<span class="sr-only"> {t.nyFlik}</span></a
-						>
-						<ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-							{#each kanaler.filter((k) => k.label !== 'LinkedIn') as k (k.href)}
-								<li>
-									<a href={k.href} target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-krita"
-										>{k.label}<span class="sr-only"> {t.nyFlik}</span></a
-									>
-								</li>
-							{/each}
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="relative z-10 mt-[clamp(64px,12vh,140px)] flex flex-wrap justify-between gap-4 px-[clamp(16px,3vw,40px)] pb-6 pt-5">
-				<span class="etikett text-krita/75">© {new Date().getFullYear()} Nicole Boman · {t.kontakt.sverige}</span>
-				<span class="flex gap-6">
-					<span class="etikett text-krita/75">{t.kontakt.foto}</span>
-					<!-- Knappens text säger vad som händer, så att synlig text och uppläst namn är samma -->
-					<button type="button" onclick={vaxlaTema} class="etikett streck hidden cursor-pointer text-krita/75 md:inline-block">
-						{mork ? t.tema.tillLjus : t.tema.tillMork}
-					</button>
-				</span>
-			</div>
+		<footer class="fot flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-[clamp(20px,4vw,56px)] pb-6 pt-10 text-grafit">
+			<span>© {new Date().getFullYear()} Nicole Boman · {t.sverige}</span>
+			<span class="flex flex-wrap gap-x-6 gap-y-2">
+				<span>{t.foto}</span>
+				<a href={andraSprak} hreflang={t.sprakbyte.lang} lang={t.sprakbyte.lang} class="lank !text-grafit hover:!text-rod">{t.sprakbyte.etikett}</a>
+			</span>
 		</footer>
 	</div>
 {/if}
