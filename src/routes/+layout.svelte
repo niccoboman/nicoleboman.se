@@ -2,7 +2,6 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { reveal } from '$lib/reveal';
 	import { text, sprakFran, lank } from '$lib/i18n';
 
 	let { children } = $props();
@@ -162,7 +161,7 @@
 		</main>
 
 		<!-- Kontakt: svart fot -->
-		<footer id="kontakt" class="relative mt-[clamp(120px,18vh,200px)] scroll-mt-0 overflow-hidden bg-svart text-krita" use:reveal>
+		<footer id="kontakt" class="relative mt-[clamp(120px,18vh,200px)] scroll-mt-0 overflow-hidden bg-svart text-krita">
 			<div class="relative z-10 px-[clamp(16px,3vw,40px)] pt-[clamp(64px,12vh,140px)]">
 				<div class="grid gap-10 md:grid-cols-12 md:gap-8">
 					<figure class="bild md:col-span-3 max-md:w-1/2">
@@ -176,22 +175,18 @@
 						/>
 					</figure>
 					<div class="md:col-span-6 md:col-start-5">
-						<p class="etikett reveal text-krita/75">{t.kontakt.etikett}</p>
-						<h2 class="jatte upp mt-4 text-[clamp(2.8rem,5vw,5.5rem)]">{t.kontakt.rubrik[0]} <em>{t.kontakt.rubrik[1]}</em></h2>
-						<p class="reveal mt-6 max-w-[42ch] text-[1.125rem] leading-[1.65] text-krita/90">
-							{t.kontakt.text}
-						</p>
-						<ul class="reveal mt-6 text-[1rem] leading-[1.65] text-krita/70">
+						<h2 class="jatte text-[clamp(2.8rem,5vw,5.5rem)]">{t.kontakt.rubrik}</h2>
+						<ul class="mt-6 text-[1rem] leading-[1.65] text-krita/70">
 								{#each t.kontakt.sprakResor.split(' · ') as rad (rad)}<li>{rad}</li>{/each}
 							</ul>
 						<a
 							href="https://www.linkedin.com/in/nicole-boman/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="ingress lank reveal mt-10 inline-block !text-krita hover:!text-rod"
+							class="ingress lank mt-10 inline-block !text-krita hover:!text-rod"
 							>{t.kontakt.linkedin}<span class="sr-only"> {t.nyFlik}</span></a
 						>
-						<ul class="reveal mt-8 flex flex-wrap gap-x-8 gap-y-3">
+						<ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
 							{#each kanaler.filter((k) => k.label !== 'LinkedIn') as k (k.href)}
 								<li>
 									<a href={k.href} target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-krita"

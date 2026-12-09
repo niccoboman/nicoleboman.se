@@ -130,45 +130,9 @@
 		color: var(--color-rod);
 	}
 
-	/* Scroll-reveals – use:reveal sätter data-inview. Allt tonar bara in, lugnt och utan hopp. */
-	.js .reveal,
-	.js .upp,
-	.js .bild,
-	.js .ord-in {
-		opacity: 0;
-		transition: opacity 1.1s ease;
-	}
-	.js [data-inview] .reveal,
-	.js .reveal[data-inview],
-	.js [data-inview] .upp,
-	.js .upp[data-inview],
-	.js [data-inview] .bild,
-	.js .bild[data-inview],
-	.js [data-inview] .ord-in {
-		opacity: 1;
-	}
-	/* Rubriken först, sedan resten med kort mellanrum */
-	[data-inview] .reveal:nth-child(2) { transition-delay: 0.1s; }
-	[data-inview] .reveal:nth-child(3) { transition-delay: 0.2s; }
-	[data-inview] .reveal:nth-child(4) { transition-delay: 0.3s; }
-
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
-		}
-		.js .upp,
-		.js .bild,
-		.js .ord-in {
-			transition: none;
-			animation: none;
-			clip-path: none;
-			transform: none;
-			opacity: 1;
-		}
-		.js .reveal {
-			transition: none;
-			opacity: 1;
-			transform: none;
 		}
 	}
 }

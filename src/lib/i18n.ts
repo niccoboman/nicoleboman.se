@@ -28,7 +28,7 @@ export const text = {
 			titel: 'Nicole Boman – keynote speaker, AI educator and AI consultant',
 			beskrivning: 'Nicole Boman – keynote speaker, AI educator and AI consultant. I help organisations put AI and agents to work in everyday tasks.',
 			heroAlt: 'Nicole Boman on stage in a leather jacket, gesturing to the audience, black and white',
-			roller: ['Keynote speaker', 'AI educator', 'AI consultant'],
+			titlar: 'Keynote speaker, AI educator and AI consultant',
 			intro: "I'm Nicole. I talk about AI on stage and build with it in between.",
 
 			om: {
@@ -43,15 +43,10 @@ export const text = {
 
 			bevis: {
 				etikett: 'In the room',
-				siffror: [
-					{ tal: '170+', av: '', text: 'talks, courses and workshops since 2025' },
-					{ tal: '40+', av: '', text: 'organisations' }
-				],
+				siffror: '170+ talks, courses and workshops since 2025, for more than 40 organisations.',
 				citatEtikett: 'From course participants, translated from Swedish',
 				citat: [
 					'Deeply knowledgeable, a great teacher, inspiring.',
-					'Nicole had fantastic energy combined with deep knowledge of the subject. 10/10!',
-					'An incredibly professional course leader with drive, passion and energy all day long!',
 					'Absolutely one of the best courses I have ever taken.'
 				],
 			},
@@ -67,8 +62,7 @@ export const text = {
 
 		kontakt: {
 			etikett: 'Contact',
-			rubrik: ['Shall we', 'talk?'],
-			text: 'I reply faster than a chatbot. Almost.',
+			rubrik: 'Contact',
 			linkedin: 'Message me on LinkedIn',
 			sverige: 'Sweden',
 			sprakResor: 'Talks in English and Swedish · Based in Sweden, available worldwide',
@@ -90,7 +84,7 @@ export const text = {
 			titel: 'Nicole Boman – keynote speaker, AI-utbildare och AI-konsult',
 			beskrivning: 'Nicole Boman – keynote speaker, AI-utbildare och AI-konsult. Jag hjälper organisationer att använda AI och agenter i vardagen.',
 			heroAlt: 'Nicole Boman på scen i skinnjacka, gestikulerar mot publiken, svartvitt',
-			roller: ['Keynote speaker', 'AI-utbildare', 'AI-konsult'],
+			titlar: 'Keynote speaker, AI-utbildare och AI-konsult',
 			intro: 'Jag är Nicole. Jag pratar AI på scen och bygger med den däremellan.',
 
 			om: {
@@ -105,15 +99,10 @@ export const text = {
 
 			bevis: {
 				etikett: 'I rummet',
-				siffror: [
-					{ tal: '170+', av: '', text: 'föreläsningar, kurser och workshops sedan 2025' },
-					{ tal: '40+', av: '', text: 'organisationer' }
-				],
+				siffror: '170+ föreläsningar, kurser och workshops sedan 2025, för mer än 40 organisationer.',
 				citatEtikett: 'Från kursdeltagare',
 				citat: [
 					'Djupt kunnig, pedagogisk, inspirerande.',
-					'Nicole hade fantastisk energi kombinerat med djup kunskap om ämnet. 10/10!',
-					'Otroligt proffsig kursledare som hade driv, passion och energi genom hela dagen!',
 					'Det är absolut en av de bästa kurserna jag någonsin gått.'
 				],
 			},
@@ -129,8 +118,7 @@ export const text = {
 
 		kontakt: {
 			etikett: 'Kontakt',
-			rubrik: ['Ska vi', 'prata?'],
-			text: 'Jag svarar snabbare än en chattbot. Nästan.',
+			rubrik: 'Kontakt',
 			linkedin: 'Skriv till mig på LinkedIn',
 			sverige: 'Sverige',
 			sprakResor: 'Föreläser på svenska och engelska · Bor i Sverige, reser gärna',
