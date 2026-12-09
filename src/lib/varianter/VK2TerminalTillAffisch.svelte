@@ -41,13 +41,13 @@
 		right: clamp(16px, 3vw, 44px);
 		z-index: 5;
 		font: 500 14px/1 'Jost', sans-serif;
-		color: #1a1817;
+		color: var(--t-yta-fg, #1a1817);
 		background: none;
 		border: 0;
 		padding: 8px 2px;
 		cursor: pointer;
 		text-decoration: underline;
-		text-decoration-color: #d22b2b;
+		text-decoration-color: var(--t-acc, #d22b2b);
 		text-underline-offset: 0.3em;
 	}
 	.igen {
@@ -57,16 +57,16 @@
 		z-index: 50;
 		padding: 8px 12px;
 		font: 400 15px/1 'Fragment Mono', monospace;
-		color: #f6f4ef;
+		color: var(--a-fg, #f6f4ef);
 		background: transparent;
-		border: 1px solid rgb(246 244 239 / 0.7);
+		border: 1px solid var(--a-fg, #f6f4ef);
 		border-radius: 6px;
 		cursor: pointer;
 	}
 	.igen:hover,
 	.igen:focus-visible {
-		background: #f6f4ef;
-		color: #d22b2b;
+		background: var(--a-fg, #f6f4ef);
+		color: var(--a-bg, #d22b2b);
 		outline: none;
 	}
 </style>

@@ -1,6 +1,10 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import LekPanel from '$lib/varianter/LekPanel.svelte';
+	import { lek, lekStil, lasFran, somFraga } from '$lib/varianter/lek.svelte';
 	import { varianter } from '$lib/varianter/innehall';
 	import V3a from '$lib/varianter/V3aAffischen.svelte';
 	import V5a from '$lib/varianter/V5aTerminalen.svelte';
@@ -15,17 +19,40 @@
 	const nasta = $derived(varianter[(i + 1) % varianter.length].id);
 	// I mobilförhandsvisningen (iframe) visas ingen etikett
 	const iRam = $derived(page.url.searchParams.has('ram'));
+
+	// Valen i lekpanelen läses från adressen och skrivs tillbaka dit när de ändras
+	let redo = $state(false);
+	onMount(() => {
+		lasFran(page.url.searchParams);
+		redo = true;
+	});
+	const fraga = $derived.by(() => {
+		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h];
+		const q = somFraga();
+		return q ? `?${q}` : '';
+	});
+	$effect(() => {
+		if (!redo || iRam) return;
+		const q = fraga;
+		// Routern är inte alltid igång vid första körningen; då ligger valen redan i adressen
+		try {
+			replaceState(`${page.url.pathname}${q}`, {});
+		} catch {}
+	});
 </script>
 
 <svelte:head><title>{v.namn} – varianter</title><meta name="robots" content="noindex" /></svelte:head>
 
-{#key v.id}<Variant />{/key}
+<div class="lek" style={lekStil()}>{#key v.id}<Variant />{/key}</div>
+
+{#if !iRam}<LekPanel />{/if}
 
 {#if !iRam}
 	<nav aria-label="Varianter" class="variant-etikett">
-		<a href={`/varianter/${forra}`} aria-label="Föregående variant">←</a>
-		<a href="/varianter">{v.namn}</a>
-		<a href={`/varianter/${nasta}`} aria-label="Nästa variant">→</a>
+		<a href={`/varianter/${forra}${fraga}`} aria-label="Föregående variant">←</a>
+		<a href={`/varianter${fraga}`}>{v.namn}</a>
+		<a href={`/varianter/${nasta}${fraga}`} aria-label="Nästa variant">→</a>
+		<a href={`/varianter/mobil${fraga}`}>Mobil</a>
 	</nav>
 {/if}
 

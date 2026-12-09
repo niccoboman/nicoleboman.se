@@ -77,7 +77,7 @@
 		display: grid;
 		place-items: center;
 		padding: 40px clamp(10px, 4vw, 56px) 72px;
-		background: #e9e5de;
+		background: var(--t-yta, #e9e5de);
 	}
 	.bord.inbaddad {
 		min-height: 0;
@@ -86,9 +86,9 @@
 	}
 	.fonster {
 		width: min(920px, 100%);
-		background: #121110;
-		color: #e9e4da;
-		border-radius: 10px;
+		background: var(--t-bg, #121110);
+		color: var(--t-fg, #e9e4da);
+		border-radius: var(--radie, 10px);
 		overflow: hidden;
 		box-shadow: 0 30px 70px -24px rgb(30 20 10 / 0.55);
 		font: 400 clamp(13px, 1.2vw, 16px) / 1.7 'Fragment Mono', ui-monospace, monospace;
@@ -98,22 +98,24 @@
 		align-items: center;
 		gap: 7px;
 		padding: 11px 14px;
-		background: #1d1b1a;
+		background: var(--t-list, #1d1b1a);
 	}
 	.list span {
 		width: 11px;
 		height: 11px;
 		border-radius: 50%;
-		background: #3a3735;
+		background: var(--t-dov, #3a3735);
+		opacity: 0.5;
 	}
 	.list span:first-child {
-		background: #d22b2b;
+		background: var(--t-acc, #d22b2b);
+		opacity: 1;
 	}
 	.list b {
 		flex: 1;
 		text-align: center;
 		font-weight: 400;
-		color: #8f8880;
+		color: var(--t-dov, #8f8880);
 		margin-right: 40px;
 	}
 	.skal {
@@ -124,22 +126,24 @@
 		margin-top: 6px;
 	}
 	.prompt {
-		color: #ee5149;
+		color: var(--t-acc, #ee5149);
 	}
 	.dov {
-		color: #8f8880;
+		color: var(--t-dov, #8f8880);
 	}
 	.namn {
-		font-family: 'Bodoni Moda', serif;
-		font-weight: 800;
-		font-variation-settings: 'opsz' 18;
+		font-family: var(--rub-font, 'Bodoni Moda'), serif;
+		font-weight: var(--rub-vikt, 800);
+		font-variation-settings: var(--rub-var, 'opsz' 18);
+		font-style: var(--rub-stil, normal);
+		text-transform: var(--rub-case, none);
 		font-size: clamp(2.4rem, 6vw, 4.6rem);
 		line-height: 1.05;
 		letter-spacing: -0.02em;
 		margin: 8px 0 14px;
 	}
 	.namn em {
-		color: #ee5149;
+		color: var(--t-acc, #ee5149);
 		font-weight: 500;
 	}
 	.svar {
@@ -159,20 +163,20 @@
 		margin-bottom: 8px;
 	}
 	.ls a {
-		color: #e9e4da;
+		color: var(--t-fg, #e9e4da);
 		text-decoration: underline;
-		text-decoration-color: #ee5149;
+		text-decoration-color: var(--t-acc, #ee5149);
 		text-underline-offset: 0.3em;
 	}
 	.ls a:hover {
-		color: #ee5149;
+		color: var(--t-acc, #ee5149);
 	}
 	.markor {
 		display: inline-block;
 		width: 0.6em;
 		height: 1.15em;
 		vertical-align: -0.2em;
-		background: #e9e4da;
+		background: var(--t-fg, #e9e4da);
 		animation: blink 1.1s steps(1) infinite;
 	}
 	@keyframes blink {

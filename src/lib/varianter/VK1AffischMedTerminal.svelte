@@ -46,9 +46,9 @@
 		z-index: 50;
 		padding: 8px 12px;
 		font: 400 15px/1 'Fragment Mono', monospace;
-		color: #f6f4ef;
+		color: var(--a-fg, #f6f4ef);
 		background: transparent;
-		border: 1px solid rgb(246 244 239 / 0.7);
+		border: 1px solid var(--a-fg, #f6f4ef);
 		border-radius: 6px;
 		cursor: pointer;
 		transition:
@@ -57,8 +57,8 @@
 	}
 	.ppna:hover,
 	.ppna:focus-visible {
-		background: #f6f4ef;
-		color: #d22b2b;
+		background: var(--a-fg, #f6f4ef);
+		color: var(--a-bg, #d22b2b);
 		outline: none;
 	}
 	.bakgrund {

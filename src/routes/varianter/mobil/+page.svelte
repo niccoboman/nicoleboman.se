@@ -1,7 +1,27 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
 	import { varianter } from '$lib/varianter/innehall';
+	import LekPanel from '$lib/varianter/LekPanel.svelte';
+	import { lek, lasFran, somFraga } from '$lib/varianter/lek.svelte';
 	// Alla fyra i telefonstorlek bredvid varandra (390 × 844, som en iPhone).
 	let nyckel = $state(0);
+	let redo = $state(false);
+	onMount(() => {
+		lasFran(page.url.searchParams);
+		redo = true;
+	});
+	const fraga = $derived.by(() => {
+		void [lek.p, lek.t, lek.c, lek.s, lek.j, lek.h];
+		return somFraga();
+	});
+	$effect(() => {
+		if (!redo) return;
+		try {
+			replaceState(`/varianter/mobil${fraga ? '?' + fraga : ''}`, {});
+		} catch {}
+	});
 </script>
 
 <svelte:head><title>Mobil – varianter</title><meta name="robots" content="noindex" /></svelte:head>
@@ -9,13 +29,13 @@
 <main class="mobilsida">
 	<header>
 		<h1>Mobil</h1>
-		<p><a href="/varianter">← Alla varianter</a> · <button type="button" onclick={() => nyckel++}>Spela om alla</button></p>
+		<p><a href={`/varianter${fraga ? '?' + fraga : ''}`}>← Alla varianter</a> · <button type="button" onclick={() => nyckel++}>Spela om alla</button></p>
 	</header>
 	<div class="rad">
 		{#each varianter as v (v.id)}
 			<figure>
 				<div class="telefon">
-					{#key nyckel}<iframe src={`/varianter/${v.id}?ram`} title={v.namn} width="390" height="844"></iframe>{/key}
+					{#key `${nyckel}${fraga}`}<iframe src={`/varianter/${v.id}?ram${fraga ? '&' + fraga : ''}`} title={v.namn} width="390" height="844"></iframe>{/key}
 				</div>
 				<figcaption>{v.namn}</figcaption>
 			</figure>
@@ -23,13 +43,15 @@
 	</div>
 </main>
 
+<LekPanel />
+
 <style>
 	.mobilsida {
 		min-height: 100svh;
 		background: #2a2826;
 		color: #f2efe9;
 		font-family: 'Jost', sans-serif;
-		padding: 32px 32px 48px;
+		padding: 32px 300px 48px 32px;
 	}
 	header {
 		display: flex;
