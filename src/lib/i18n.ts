@@ -25,12 +25,11 @@ export const text = {
 		ogAlt: 'Nicole Boman on stage, black and white',
 
 		start: {
-			titel: 'Nicole Boman – AI consultant, AI educator and keynote speaker',
-			beskrivning: 'Nicole Boman – AI consultant, AI educator and keynote speaker. I help organisations put AI and agents to work in everyday tasks.',
+			titel: 'Nicole Boman – keynote speaker, AI educator and AI consultant',
+			beskrivning: 'Nicole Boman – keynote speaker, AI educator and AI consultant. I help organisations put AI and agents to work in everyday tasks.',
 			heroAlt: 'Nicole Boman on stage in a leather jacket, gesturing to the audience, black and white',
-			titlar: 'AI consultant, AI educator and keynote speaker',
-			roller: ['Keynote speaker', 'AI and agents'],
-			intro: "I'm Nicole. I talk about AI on stage and build with it at home.",
+			roller: ['Keynote speaker', 'AI educator', 'AI consultant'],
+			intro: "I'm Nicole. I talk about AI on stage and build with it in between.",
 
 			om: {
 				etikett: 'About',
@@ -61,16 +60,16 @@ export const text = {
 				etikett: 'Work',
 				scenAlt: 'Nicole Boman on a dark stage in a leather jacket, holding her phone, audience in the foreground',
 				via: 'via',
-				rad: 'Keynotes, training, AI mapping and 1:1 coaching',
-				studio: 'https://studiosten.se/en/'
+				rad: 'Keynotes, training, AI mapping and one-to-one coaching',
+				studio: 'https://studiosten.se/en/speaker'
 			}
 		},
 
 		kontakt: {
 			etikett: 'Contact',
 			rubrik: ['Shall we', 'talk?'],
-			text: 'Message me on LinkedIn. I reply faster than a chatbot. Almost.',
-			linkedin: 'Slide into my DMs',
+			text: 'I reply faster than a chatbot. Almost.',
+			linkedin: 'Message me on LinkedIn',
 			sverige: 'Sweden',
 			sprakResor: 'Talks in English and Swedish · Based in Sweden, available worldwide',
 			foto: 'Photo: Glide Photos, Gustaf Kumlin'
@@ -88,12 +87,11 @@ export const text = {
 		ogAlt: 'Nicole Boman på scen, svartvitt',
 
 		start: {
-			titel: 'Nicole Boman – AI-konsult, AI-utbildare och keynote speaker',
-			beskrivning: 'Nicole Boman – AI-konsult, AI-utbildare och keynote speaker. Jag hjälper organisationer att använda AI och agenter i vardagen.',
+			titel: 'Nicole Boman – keynote speaker, AI-utbildare och AI-konsult',
+			beskrivning: 'Nicole Boman – keynote speaker, AI-utbildare och AI-konsult. Jag hjälper organisationer att använda AI och agenter i vardagen.',
 			heroAlt: 'Nicole Boman på scen i skinnjacka, gestikulerar mot publiken, svartvitt',
-			titlar: 'AI-konsult, AI-utbildare och keynote speaker',
-			roller: ['Keynote speaker', 'AI och agenter'],
-			intro: 'Jag är Nicole. Jag pratar AI på scen och bygger med den hemma.',
+			roller: ['Keynote speaker', 'AI-utbildare', 'AI-konsult'],
+			intro: 'Jag är Nicole. Jag pratar AI på scen och bygger med den däremellan.',
 
 			om: {
 				etikett: 'Om',
@@ -125,15 +123,15 @@ export const text = {
 				scenAlt: 'Nicole Boman på en mörk scen i skinnjacka med mobilen i handen, publik i förgrunden',
 				via: 'via',
 				rad: 'Föreläsningar, utbildningar, AI-kartläggning och coachning',
-				studio: 'https://studiosten.se/'
+				studio: 'https://studiosten.se/forsta'
 			}
 		},
 
 		kontakt: {
 			etikett: 'Kontakt',
 			rubrik: ['Ska vi', 'prata?'],
-			text: 'Skriv på LinkedIn. Jag svarar snabbare än en chattbot. Nästan.',
-			linkedin: 'Hör av dig på LinkedIn',
+			text: 'Jag svarar snabbare än en chattbot. Nästan.',
+			linkedin: 'Skriv till mig på LinkedIn',
 			sverige: 'Sverige',
 			sprakResor: 'Föreläser på svenska och engelska · Bor i Sverige, reser gärna',
 			foto: 'Foto: Glide Photos, Gustaf Kumlin'

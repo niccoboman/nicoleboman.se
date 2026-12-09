@@ -177,7 +177,7 @@
    rött Boman, röd titelrad, Antonio i etiketter. Fotona visas alltid i original.
    Låg optisk storlek (opsz) ger tjockare hårlinjer, så att t.ex. N:et i Nicole syns helt. */
 .publik { border-top: 6px solid var(--color-svart); }
-.publik .etikett { font-family: 'Antonio', 'Arial Narrow', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; }
+.publik .etikett { font-family: 'Antonio', 'Arial Narrow', sans-serif; font-size: 0.875rem; letter-spacing: 0.12em; }
 .hero-namn, #kontakt h2.jatte {
 	font-weight: 800;
 	letter-spacing: -0.03em;

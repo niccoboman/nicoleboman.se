@@ -36,14 +36,14 @@
 <!-- Inledning: namnet och titlarna till vänster, porträttet till höger -->
 <section class="grid min-h-[calc(100svh-64px)] gap-10 px-[clamp(16px,3vw,40px)] pb-8 pt-[clamp(24px,6vh,72px)] md:grid-cols-12 md:gap-8">
 	<div class="flex flex-col md:col-span-7">
-		<p class="roller etikett text-grafit start-in">
-			{#each t.roller as r, n (r)}{#if n > 0}<span class="mx-2 text-rod" aria-hidden="true">·</span>{/if}{r}{/each}
-		</p>
-		<h1 class="hero-namn jatte start-in mt-auto pt-16 text-[clamp(4.2rem,24vw,6.5rem)] leading-[0.92] md:text-[clamp(4.2rem,10.5vw,11.5rem)]" style="animation-delay:0.1s">
+		<h1 class="hero-namn jatte start-in text-[clamp(4.2rem,24vw,6.5rem)] leading-[0.92] md:text-[clamp(4.2rem,10.5vw,11.5rem)]" style="animation-delay:0.1s">
 			<!-- Namnet glider ner i meningen "Jag är Nicole …" när man scrollar -->
-			<span class="relative z-20 inline-block" use:flyg={sprak}>Nicole</span><br /><em>Boman</em><span class="sr-only"> – {t.titlar}</span>
+			<span class="relative z-20 inline-block" use:flyg={sprak}>Nicole</span><br /><em>Boman</em>
 		</h1>
-		<ul class="start-in mt-10 flex gap-x-6" style="animation-delay:0.2s">
+		<p class="roller etikett start-in mt-6" style="animation-delay:0.15s">
+			{#each t.roller as r, n (r)}{#if n > 0}<span class="mx-2" aria-hidden="true">·</span>{/if}{r}{/each}
+		</p>
+		<ul class="start-in mt-10 flex gap-x-6 md:mt-auto" style="animation-delay:0.2s">
 			<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-svart">LinkedIn<span class="sr-only"> {g.nyFlik}</span></a></li>
 			<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer" class="etikett streck inline-block py-1.5 text-svart">Substack<span class="sr-only"> {g.nyFlik}</span></a></li>
 		</ul>
@@ -64,7 +64,7 @@
 
 <!-- Om: porträttet och introt -->
 <section id="om" class="om mt-[clamp(96px,14vh,168px)] scroll-mt-6 px-[clamp(16px,3vw,40px)]" use:reveal>
-	<p class="etikett reveal text-grafit">{t.om.etikett}</p>
+	<h2 class="etikett reveal text-grafit">{t.om.etikett}</h2>
 	<div class="mt-8 grid gap-10 md:grid-cols-12 md:gap-8">
 		<figure class="bild max-md:order-2 max-md:w-[82%] max-md:justify-self-end md:col-span-5">
 			<img
@@ -81,7 +81,7 @@
 		</figure>
 		<!-- Meningen överst, brödtexten i höjd med bildens underkant.
 		     Mobil: meningen, sedan porträttet, sedan brödtexten, så att två bilder inte hamnar i rad. -->
-		<div class="flex flex-col gap-12 max-md:contents md:col-span-6 md:col-start-7 md:justify-between">
+		<div class="flex flex-col gap-12 max-md:contents md:col-span-6 md:col-start-7">
 			<p class="jatte ord-in max-md:order-1 text-[clamp(2rem,3.4vw,3.4rem)] leading-[1.12]">
 				<span class="sr-only">{t.intro}</span>
 				<span aria-hidden="true"
@@ -103,10 +103,9 @@
 		<div class="relative z-10 flex min-w-0 flex-col justify-end px-[clamp(16px,3vw,40px)] pb-[clamp(48px,8vh,96px)] max-md:order-2 max-md:-mt-10 md:col-span-5 md:pt-[clamp(56px,10vh,120px)]">
 			<dl class="grid grid-cols-2 gap-4 md:gap-8">
 				{#each t.bevis.siffror as s (s.tal)}
-					<div class="scen-linje reveal pt-6">
-						<dt class="sr-only">{s.text}</dt>
-						<dd class="siffra text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none">{s.tal}{s.av}</dd>
-						<dd class="etikett scen-dov mt-3 max-w-[36ch] leading-[1.7]">{s.text}</dd>
+					<div class="scen-linje reveal flex flex-col pt-6">
+						<dt class="etikett scen-dov order-2 mt-3 max-w-[36ch] leading-[1.7]">{s.text}</dt>
+						<dd class="siffra order-1 text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none">{s.tal}{s.av}</dd>
 					</div>
 				{/each}
 			</dl>
@@ -123,7 +122,7 @@
 				>
 					{#each t.bevis.citat as c, n (n)}
 						<blockquote class="w-full shrink-0 snap-start">
-							<p class="jatte text-[clamp(1.25rem,1.6vw,1.6rem)] leading-[1.3]"><em>”{c}”</em></p>
+							<p class="jatte text-[clamp(1.25rem,1.6vw,1.6rem)] leading-[1.3]"><em>{sprak === 'en' ? `“${c}”` : `”${c}”`}</em></p>
 						</blockquote>
 					{/each}
 				</div>
@@ -132,7 +131,7 @@
 					<span class="flex gap-1">
 						{#each t.bevis.citat as _, n (n)}
 							<button type="button" onclick={() => tillCitat(n)} aria-label={`${n + 1} / ${t.bevis.citat.length}`} aria-current={aktivtCitat === n} class="grid h-6 w-7 cursor-pointer place-items-center">
-								<span class="block h-px w-5 transition-colors {aktivtCitat === n ? 'bg-[#f6f4ef]' : 'bg-[#f6f4ef]/30'}"></span>
+								<span class="block h-0.5 w-5 transition-colors {aktivtCitat === n ? 'bg-[#f6f4ef]' : 'bg-[#f6f4ef]/50'}"></span>
 							</button>
 						{/each}
 					</span>
@@ -158,7 +157,7 @@
 <!-- Arbete: en enda rad om vad Nicole gör. Uppdragen går via Studio Stén. -->
 <section id="arbete" class="mt-[clamp(80px,12vh,140px)] scroll-mt-6 px-[clamp(16px,3vw,40px)]" use:reveal>
 	<div class="reveal grid gap-4 border-t border-linje pt-8 md:grid-cols-12 md:items-baseline md:gap-8">
-		<p class="etikett text-grafit md:col-span-4">{t.arbete.etikett}</p>
+		<h2 class="etikett text-grafit md:col-span-4">{t.arbete.etikett}</h2>
 		<p class="jatte text-[clamp(1.6rem,2.6vw,2.6rem)] leading-[1.2] md:col-span-8">
 			{t.arbete.rad}, <span class="text-grafit">{t.arbete.via}</span>
 			<a href={t.arbete.studio} target="_blank" rel="noopener noreferrer" class="lank">Studio Stén<span class="sr-only"> {g.nyFlik}</span></a>.

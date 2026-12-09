@@ -14,7 +14,6 @@
 
 	const nav = $derived([
 		{ href: lank(sprak, '/#om'), label: t.nav.om },
-		{ href: lank(sprak, '/#arbete'), label: t.nav.arbete },
 		{ href: lank(sprak, '/#kontakt'), label: t.nav.kontakt }
 	]);
 
@@ -162,7 +161,7 @@
 			{@render children()}
 		</main>
 
-		<!-- Kontakt: svart fot med en jättestor blek rubrik i bakgrunden -->
+		<!-- Kontakt: svart fot -->
 		<footer id="kontakt" class="relative mt-[clamp(120px,18vh,200px)] scroll-mt-0 overflow-hidden bg-svart text-krita" use:reveal>
 			<div class="relative z-10 px-[clamp(16px,3vw,40px)] pt-[clamp(64px,12vh,140px)]">
 				<div class="grid gap-10 md:grid-cols-12 md:gap-8">
@@ -204,11 +203,7 @@
 					</div>
 				</div>
 			</div>
-			<!-- Dekor: samma rubrik, jättestor och blek. Döljs för skärmläsare. -->
-			<p aria-hidden="true" class="jatte pointer-events-none mt-[6vh] select-none whitespace-nowrap px-[clamp(8px,1vw,16px)] text-[clamp(5rem,19vw,22rem)] leading-[0.8] text-krita/[0.07]">
-				{t.kontakt.rubrik[0]} <em>{t.kontakt.rubrik[1]}</em>
-			</p>
-			<div class="relative z-10 flex flex-wrap justify-between gap-4 px-[clamp(16px,3vw,40px)] pb-6 pt-5">
+			<div class="relative z-10 mt-[clamp(64px,12vh,140px)] flex flex-wrap justify-between gap-4 px-[clamp(16px,3vw,40px)] pb-6 pt-5">
 				<span class="etikett text-krita/75">© {new Date().getFullYear()} Nicole Boman · {t.kontakt.sverige}</span>
 				<span class="flex gap-6">
 					<span class="etikett text-krita/75">{t.kontakt.foto}</span>
