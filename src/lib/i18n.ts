@@ -35,7 +35,7 @@ export const text = {
 			],
 			och: 'and',
 			resten: 'with AI and agents.',
-			via: 'AI consultant at Studio Stén. Talks in English and Swedish.',
+			via: 'AI consultant at Studio Stén. In English and Swedish.',
 			// Terminalen på startsidan
 			terminal: {
 				senast: 'Last login: today on ttys001',
@@ -69,9 +69,9 @@ export const text = {
 			],
 			och: 'och',
 			resten: 'med AI och agenter.',
-			via: 'AI-konsult i Studio Stén. Föreläser på svenska och engelska.',
+			via: 'AI-konsult i Studio Stén. På svenska och engelska.',
 			terminal: {
-				senast: 'Last login: i dag på ttys001',
+				senast: 'Senaste inloggning: i dag på ttys001',
 				vem: 'whoami',
 				gor: 'cat gör.txt',
 				bild: 'open scen.webp',
