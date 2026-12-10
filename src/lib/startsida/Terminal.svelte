@@ -98,7 +98,7 @@
 			<!-- 4. ls -->
 			<p class="kommando" class:dold={steg < 3} aria-hidden="true"><span class="prompt">{prompt}</span> {rad(3)}{#if igang && steg === 3}<span class="markor"></span>{/if}</p>
 			<ul class="ls" class:dold={steg < 4}>
-				{#each t.verb as v, i (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>{k.lankNamn[i]}<span class="sr-only"> {g.nyFlik}</span></a></li>{/each}
+				{#each t.verb as v, i (v.href)}<li><a href={v.href} target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>{k.lankNamn[i]}<span class="sr-only">, Studio Stén {g.nyFlik}</span></a></li>{/each}
 				<li><a href="https://www.linkedin.com/in/nicole-boman/" target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>linkedin<span class="sr-only"> {g.nyFlik}</span></a></li>
 				<li><a href="https://bomannicole.substack.com/" target="_blank" rel="noopener noreferrer" tabindex={igang && !klar ? -1 : undefined}>substack<span class="sr-only"> {g.nyFlik}</span></a></li>
 			</ul>

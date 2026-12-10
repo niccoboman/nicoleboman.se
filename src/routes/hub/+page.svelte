@@ -93,6 +93,7 @@
 <svelte:head>
 	<title>Hubben</title>
 	<meta name="robots" content="noindex, nofollow" />
+	<link rel="manifest" href="/manifest.webmanifest" />
 </svelte:head>
 
 <div class="hub">
